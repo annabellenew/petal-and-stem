@@ -788,6 +788,28 @@ complete project state is kept in version control.
 The reviewed project is preserved in one commit, ready for the
 owner's push approval and the first hosted CI run.
 
+## Entry 22 - December 1, 2026
+
+### Context Management Technique
+Recording the hosted verification result in the repository, so the
+submission state does not depend on the conversation.
+
+### Action
+- With owner approval, the project commit's author was changed to the
+  owner's GitHub noreply address (content unchanged, tree 24ffe2d).
+- It was pushed as `submission/final` (commit e3b8ebd).
+- The owner approved updating the README and handoff with the CI
+  result, pushing that update, and fast-forwarding `main` to
+  `submission/final`.
+
+### Evidence
+- GitHub Actions run 46802037536 on e3b8ebd: all 14 steps succeeded on
+  Ubuntu with Python 3.15, in 37 seconds, with 0 annotations. https://github.com/annabellenew/petal-and-stem/actions/runs/46802037536
+- No MySQL connection or deployment.
+
+### Expected Benefit
+The final verification status is recorded with the code it verifies.
+
 ## Future Context Management Techniques
 
 - Context usage measurement using /context.

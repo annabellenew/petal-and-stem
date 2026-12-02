@@ -22,8 +22,10 @@ and the files listed below.
   | Expected waste | 0.59 bunches (0.00 current stock + 0.59 new tulip order) |
 
 - **Owner reviews:** none pending (R001–R010 recorded).
-- **Nothing has been committed or pushed** since the initial commit.
-  The committed tree has 195 files. The local database
+- **Committed and pushed** with owner approval: branch
+  `submission/final` on GitHub (annabellenew/petal-and-stem), then
+  merged into `main` (fast-forward, owner-approved). The committed tree
+  has 195 files. The local database
   (data/petal_and_stem.db) and .venv are not committed; a fresh copy
   rebuilds the database with `python scripts/update_database.py`.
 - **Dashboard server:** last running at http://localhost:8501, started
@@ -65,7 +67,7 @@ and the files listed below.
 | checks/test_codex_fixes.py | 20 of 20 |
 | checks/evaluate_scenarios.py | 30 of 30 script assertions. This is not the evaluation score: work/evaluation-report.md scores 32 of 32 expected outcomes (6 of 6 scenarios), drawing on several sources. The script splits some outcomes into several assertions and adds clean-up checks |
 | Fresh git clone running the GitHub Actions steps (Windows, Git Bash) | All steps passed. Cleaned data, forecast, orders, database, dashboard, Codex-fix and evaluation results as above |
-| GitHub Actions on GitHub (Ubuntu) | **Not yet run**: it needs the first push, which awaits owner approval |
+| GitHub Actions on GitHub (Ubuntu, Python 3.15) | **Passed**: run 46802037536 on commit e3b8ebd. All 14 steps succeeded in 37 seconds, with no warnings: https://github.com/annabellenew/petal-and-stem/actions/runs/46802037536 |
 
 checks/test_workflow_order.py (12 of 12 when it ran, Entry 11)
 assumes the state after week 01. It was not rerun and is not part of
@@ -121,29 +123,35 @@ These are documented, not planned work:
 9. **Evaluation:** written and scored by the agent that built the
    system. The recovery tests after a database load use a stub.
 10. **Optional MySQL cloud bonus:** not attempted.
-11. **CI:** verified locally on Windows only, until the first push runs
-    it on Ubuntu.
-    - The actions were updated to checkout@v5 and setup-python@v6
-      (Node 24), because GitHub retired Node 20 on 2026-09-23.
-    - Codex found stable Python 3.15 builds for the Ubuntu runners and
-      wheels for the pinned packages, but pip resolution on Ubuntu is
-      unverified.
+11. **CI scope:** GitHub Actions passed on Ubuntu (run 46802037536)
+    using checkout@v5 and setup-python@v6 (Node 24).
+    - It verifies the committed state only.
+    - It does not process a new weekly file through /refresh-orders,
+      and test_workflow_order.py is excluded.
+    - The detailed job logs (individual check counts) are visible only
+      to signed-in users. The step results are public.
 12. **Redacted evidence:** run logs show `<project>`,
     `<python-install>` and `<temp>` in place of the original local
     paths (work/redactions.md).
 
 ## Next Steps (each needs owner approval)
 
-1. Review the proposed file list, then approve the commit and push.
-2. After the push, confirm that the "Verify Petal & Stem" GitHub
-   Actions run passes.
+1. Commit and push: done (submission/final, then main).
+2. GitHub Actions on GitHub: passed (run 46802037536).
 3. Codex final re-review: done (Decision 66).
+4. Remaining owner choices are optional: the pending Codex findings,
+   the MySQL cloud bonus, and testing on a real phone.
 
 ## Final Commit
 
 - Branch: `submission/final`, created from `main` (initial commit
-  b933915). The commit was made with owner approval on 2026-12-01 and
-  has **not been pushed**.
+  b933915).
+- The project commit e3b8ebd was made with owner approval on
+  2026-12-01. Author: the owner's GitHub noreply address.
+- Pushed with owner approval. GitHub Actions passed (run 46802037536).
+- This documentation update was committed on top of e3b8ebd. Then
+  `main` was fast-forwarded to `submission/final`, with owner approval.
+  The update's own commit ID is shown by `git log`.
 - Contents: every approved project file (195 files in the
   committed tree), including work/codex-final-review.md.
 - The commit's own ID cannot be written inside it; use

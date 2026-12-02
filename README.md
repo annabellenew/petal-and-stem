@@ -83,6 +83,10 @@ checks/test_workflow_order.py is not run, because it assumes the
 project state after week 01 only. .gitattributes keeps CSV files
 byte-identical on every platform, which the SHA-256 checks require.
 
+First hosted run: on 2026-12-01 every step passed on an Ubuntu runner
+with Python 3.15 (run 46802037536, commit e3b8ebd, 37 seconds, no
+warnings): https://github.com/annabellenew/petal-and-stem/actions/runs/46802037536
+
 ## Chrome DevTools MCP Testing
 
 The dashboard was tested with Chrome DevTools MCP: before and after
@@ -407,7 +411,9 @@ The full list is in work/handoff.md. In brief:
 - Five Codex findings remain open (decisions.md, Pending Decisions).
 - The MySQL cloud bonus was not attempted.
 - Testing used one machine and an emulated phone.
-- GitHub Actions has been rehearsed locally but not yet run on GitHub.
+- GitHub Actions checks the committed state only. It does not run a
+  new weekly file through /refresh-orders, and test_workflow_order.py
+  is excluded.
 
 Codex's final independent re-review (work/codex-final-review.md,
 Decision 66) confirmed the three corrections and all current results.
