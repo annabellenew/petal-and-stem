@@ -1,0 +1,14 @@
+$ <python-install>\python.exe scripts/apply_reviews.py
+(exit code 0)
+
+Confirmed R001 (sales_history.csv line 385): already consistent
+Confirmed R002 (sales_history.csv line 584): already consistent
+Confirmed R003 (sales_history.csv line 779): already consistent
+Confirmed R004 (sales_history.csv line 303): already consistent
+Confirmed R005 (sales_history.csv line 304): already consistent
+Confirmed R006 (sales_history.csv line 592): already consistent
+Confirmed R007 (sales_history.csv line 593): already consistent
+
+Reviews applied: 0 updated, 7 confirmed.
+Still pending: 1 flagged outliers, 0 conflicting records.
+

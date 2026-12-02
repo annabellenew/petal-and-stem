@@ -1,0 +1,36 @@
+forecast_date,weekday,flower_type,forecast_bunches,method,fallback_used,observations_used,observations,excluded_observations,history_end_date
+2026-12-08,Tuesday,Rose,14.75,4-week same-weekday average,No,4,2026-12-01=12; 2026-11-24=24; 2026-11-17=17; 2026-11-10=6,,2026-12-07
+2026-12-08,Tuesday,Tulip,10.33,4-week same-weekday average,No,3,2026-12-01=17; 2026-11-17=5; 2026-11-10=9,2026-11-24 (no cleaned record),2026-12-07
+2026-12-08,Tuesday,Lily,5.25,4-week same-weekday average,No,4,2026-12-01=2; 2026-11-24=6; 2026-11-17=7; 2026-11-10=6,,2026-12-07
+2026-12-08,Tuesday,Carnation,11.00,4-week same-weekday average,No,4,2026-12-01=9; 2026-11-24=19; 2026-11-17=7; 2026-11-10=9,,2026-12-07
+2026-12-08,Tuesday,Daisy,7.75,4-week same-weekday average,No,4,2026-12-01=3; 2026-11-24=12; 2026-11-17=10; 2026-11-10=6,,2026-12-07
+2026-12-09,Wednesday,Rose,10.33,4-week same-weekday average,No,3,2026-12-02=8; 2026-11-18=12; 2026-11-11=11,2026-11-25 (stockout day),2026-12-07
+2026-12-09,Wednesday,Tulip,8.50,4-week same-weekday average,No,2,2026-11-18=10; 2026-11-11=7,2026-12-02 (stockout day); 2026-11-25 (stockout day),2026-12-07
+2026-12-09,Wednesday,Lily,4.25,4-week same-weekday average,No,4,2026-12-02=2; 2026-11-25=7; 2026-11-18=6; 2026-11-11=2,,2026-12-07
+2026-12-09,Wednesday,Carnation,6.67,4-week same-weekday average,No,3,2026-12-02=7; 2026-11-18=4; 2026-11-11=9,2026-11-25 (stockout day),2026-12-07
+2026-12-09,Wednesday,Daisy,6.00,4-week same-weekday average,No,3,2026-12-02=5; 2026-11-18=6; 2026-11-11=7,2026-11-25 (stockout day),2026-12-07
+2026-12-10,Thursday,Rose,16.00,4-week same-weekday average,No,4,2026-12-03=18; 2026-11-26=24; 2026-11-19=14; 2026-11-12=8,,2026-12-07
+2026-12-10,Thursday,Tulip,8.25,4-week same-weekday average,No,4,2026-12-03=4; 2026-11-26=13; 2026-11-19=7; 2026-11-12=9,,2026-12-07
+2026-12-10,Thursday,Lily,8.25,4-week same-weekday average,No,4,2026-12-03=6; 2026-11-26=10; 2026-11-19=10; 2026-11-12=7,,2026-12-07
+2026-12-10,Thursday,Carnation,11.00,4-week same-weekday average,No,4,2026-12-03=11; 2026-11-26=16; 2026-11-19=8; 2026-11-12=9,,2026-12-07
+2026-12-10,Thursday,Daisy,8.75,4-week same-weekday average,No,4,2026-12-03=5; 2026-11-26=14; 2026-11-19=6; 2026-11-12=10,,2026-12-07
+2026-12-11,Friday,Rose,20.00,4-week same-weekday average,No,4,2026-12-04=16; 2026-11-27=20; 2026-11-20=20; 2026-11-13=24,,2026-12-07
+2026-12-11,Friday,Tulip,13.00,4-week same-weekday average,No,4,2026-12-04=15; 2026-11-27=9; 2026-11-20=11; 2026-11-13=17,,2026-12-07
+2026-12-11,Friday,Lily,3.33,4-week same-weekday average,No,3,2026-12-04=4; 2026-11-20=4; 2026-11-13=2,2026-11-27 (no cleaned record),2026-12-07
+2026-12-11,Friday,Carnation,8.50,4-week same-weekday average,No,4,2026-12-04=9; 2026-11-27=8; 2026-11-20=11; 2026-11-13=6,,2026-12-07
+2026-12-11,Friday,Daisy,9.50,4-week same-weekday average,No,4,2026-12-04=8; 2026-11-27=9; 2026-11-20=13; 2026-11-13=8,,2026-12-07
+2026-12-12,Saturday,Rose,20.75,4-week same-weekday average,No,4,2026-12-05=29; 2026-11-28=17; 2026-11-21=17; 2026-11-14=20,,2026-12-07
+2026-12-12,Saturday,Tulip,9.50,4-week same-weekday average,No,4,2026-12-05=9; 2026-11-28=9; 2026-11-21=9; 2026-11-14=11,,2026-12-07
+2026-12-12,Saturday,Lily,6.75,4-week same-weekday average,No,4,2026-12-05=5; 2026-11-28=10; 2026-11-21=5; 2026-11-14=7,,2026-12-07
+2026-12-12,Saturday,Carnation,17.00,4-week same-weekday average,No,4,2026-12-05=17; 2026-11-28=14; 2026-11-21=22; 2026-11-14=15,,2026-12-07
+2026-12-12,Saturday,Daisy,11.75,4-week same-weekday average,No,4,2026-12-05=15; 2026-11-28=14; 2026-11-21=9; 2026-11-14=9,,2026-12-07
+2026-12-13,Sunday,Rose,9.33,4-week same-weekday average,No,3,2026-11-29=8; 2026-11-22=12; 2026-11-15=8,2026-12-06 (stockout day),2026-12-07
+2026-12-13,Sunday,Tulip,7.00,4-week same-weekday average,No,3,2026-12-06=5; 2026-11-22=8; 2026-11-15=8,2026-11-29 (stockout day),2026-12-07
+2026-12-13,Sunday,Lily,3.67,4-week same-weekday average,No,3,2026-12-06=5; 2026-11-22=3; 2026-11-15=3,2026-11-29 (stockout day),2026-12-07
+2026-12-13,Sunday,Carnation,7.00,4-week same-weekday average,No,4,2026-12-06=6; 2026-11-29=10; 2026-11-22=6; 2026-11-15=6,,2026-12-07
+2026-12-13,Sunday,Daisy,5.00,4-week same-weekday average,No,4,2026-12-06=9; 2026-11-29=3; 2026-11-22=4; 2026-11-15=4,,2026-12-07
+2026-12-14,Monday,Rose,15.50,4-week same-weekday average,No,4,2026-12-07=16; 2026-11-30=9; 2026-11-23=18; 2026-11-16=19,,2026-12-07
+2026-12-14,Monday,Tulip,9.25,4-week same-weekday average,No,4,2026-12-07=7; 2026-11-30=11; 2026-11-23=15; 2026-11-16=4,,2026-12-07
+2026-12-14,Monday,Lily,4.25,4-week same-weekday average,No,4,2026-12-07=4; 2026-11-30=3; 2026-11-23=9; 2026-11-16=1,,2026-12-07
+2026-12-14,Monday,Carnation,10.00,4-week same-weekday average,No,4,2026-12-07=6; 2026-11-30=11; 2026-11-23=11; 2026-11-16=12,,2026-12-07
+2026-12-14,Monday,Daisy,8.25,4-week same-weekday average,No,4,2026-12-07=11; 2026-11-30=6; 2026-11-23=10; 2026-11-16=6,,2026-12-07

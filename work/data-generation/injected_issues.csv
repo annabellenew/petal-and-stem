@@ -1,0 +1,31 @@
+file,issue_type,date,flower_type,field,clean_value,injected_value,description
+sales_history.csv,missing_value,2026-06-19,Lily,bunches_sold,10,,bunches_sold left blank
+sales_history.csv,missing_value,2026-10-01,Lily,bunches_sold,6,,bunches_sold left blank
+sales_history.csv,missing_value,2026-10-24,Carnation,bunches_sold,14,,bunches_sold left blank
+sales_history.csv,missing_value,2026-11-27,Lily,bunches_sold,6,,bunches_sold left blank
+sales_history.csv,missing_value,2026-08-23,Rose,stockout,Yes,,stockout left blank
+sales_history.csv,missing_value,2026-10-15,Tulip,stockout,No,,stockout left blank
+sales_history.csv,negative_quantity,2026-07-01,Tulip,bunches_sold,4,-4,sign flipped to negative
+sales_history.csv,negative_quantity,2026-07-25,Tulip,bunches_sold,13,-13,sign flipped to negative
+sales_history.csv,negative_quantity,2026-11-24,Tulip,bunches_sold,11,-11,sign flipped to negative
+sales_history.csv,unusual_quantity,2026-08-16,Rose,bunches_sold,9,90,multiplied by 10 on a non-holiday day
+sales_history.csv,unusual_quantity,2026-09-24,Daisy,bunches_sold,8,88,multiplied by 11 on a non-holiday day
+sales_history.csv,unusual_quantity,2026-11-02,Lily,bunches_sold,6,54,multiplied by 9 on a non-holiday day
+sales_history.csv,late_arriving,2026-06-22,Lily,recorded_date,2026-06-22,2026-07-01,recorded 9 days after the sale date
+sales_history.csv,late_arriving,2026-08-19,Carnation,recorded_date,2026-08-19,2026-08-28,recorded 9 days after the sale date
+sales_history.csv,late_arriving,2026-10-31,Lily,recorded_date,2026-10-31,2026-11-05,recorded 5 days after the sale date
+sales_history.csv,late_arriving,2026-11-23,Rose,recorded_date,2026-11-23,2026-11-30,recorded 7 days after the sale date
+sales_history.csv,exact_duplicate,2026-06-17,Daisy,(entire row),,,identical copy of an existing row in this file
+sales_history.csv,exact_duplicate,2026-08-07,Rose,(entire row),,,identical copy of an existing row in this file
+sales_history.csv,exact_duplicate,2026-09-27,Tulip,(entire row),,,identical copy of an existing row in this file
+sales_history.csv,conflicting_duplicate,2026-07-31,Rose,bunches_sold,19,16,second row with the same date and flower but a different quantity
+sales_history.csv,conflicting_duplicate,2026-09-26,Lily,bunches_sold,10,6,second row with the same date and flower but a different quantity
+sales_week_02.csv,missing_value,2026-12-14,Lily,bunches_sold,7,,bunches_sold left blank
+sales_week_02.csv,negative_quantity,2026-12-11,Rose,bunches_sold,23,-23,sign flipped to negative
+sales_week_02.csv,unusual_quantity,2026-12-13,Carnation,bunches_sold,5,45,multiplied by 9 on a non-holiday day
+sales_week_02.csv,late_arriving,2026-12-09,Carnation,recorded_date,2026-12-09,2026-12-11,recorded 2 days after the sale date
+sales_week_02.csv,exact_duplicate,2026-12-11,Lily,(entire row),,,identical copy of an existing row in this file
+sales_week_03.csv,missing_value,2026-12-17,Carnation,stockout,No,,stockout left blank
+sales_week_03.csv,conflicting_duplicate,2026-12-15,Daisy,bunches_sold,8,4,second row with the same date and flower but a different quantity
+sales_week_03.csv,late_arriving,2026-12-08,Tulip,recorded_date,2026-12-08,2026-12-15,row missing from sales_week_02.csv and delivered in this file
+sales_week_03.csv,cross_file_duplicate,2026-12-08,Rose,(entire row),,,identical copy of a row already in sales_week_02.csv

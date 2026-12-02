@@ -1,0 +1,21 @@
+# Streamlit settings for the Petal & Stem dashboard. Contains no credentials.
+# Database credentials, if ever needed, belong in .streamlit/secrets.toml (git-ignored).
+
+[theme]
+base = "light"
+primaryColor = "#b3476d"
+backgroundColor = "#fdf9f7"
+secondaryBackgroundColor = "#f5ecef"
+textColor = "#262626"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Hide developer controls (Deploy, Rerun, Clear cache) from the shop owner (Decision 63).
+# A developer can still run: streamlit run app.py --client.toolbarMode developer
+toolbarMode = "viewer"
+
+[server]
+headless = true

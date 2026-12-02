@@ -1,0 +1,5 @@
+file_name,sha256,processed_at,input_rows,rows_added,rows_excluded_unresolved,rows_removed_resolved,rows_flagged
+sales_history.csv,ce37a9302a8b7aed2e109c138d83b51975cc582b8ba6f6bf9a105fb21a4f3b7f,2026-11-30T15:30:02,920,906,11,3,3
+sales_week_01.csv,80b4424791cbae48285676229921d88b60c4fcfe70bb945b30ef7f2ae369531b,2026-12-01T14:42:04,35,35,0,0,0
+sales_week_02.csv,34dde5e1499474781c13cc7e78c431f9255da92a9f4c9673e2dc36232a4fef01,2026-12-01T16:51:32,35,32,2,1,1
+sales_week_03.csv,cffe9fed5dfbc91e4266860a0aba1f831e068b4dc4cc0a4f528529dc668adf1e,2026-12-01T17:16:40,38,35,2,1,0

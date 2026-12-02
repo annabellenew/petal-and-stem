@@ -1,0 +1,30 @@
+[PASS] cleaned file has the expected columns                                               
+[PASS] exceptions file has the expected columns                                            
+[PASS] date + flower_type is unique                                                        
+[PASS] flower types are approved                                                           
+[PASS] dates are valid YYYY-MM-DD                                                          
+[PASS] bunches_sold is a non-negative integer                                              
+[PASS] stockout is Yes, No, or Unknown                                                     
+[PASS] recorded_date is never earlier than date                                            
+[PASS] late_arriving and days_late match the dates                                         
+[PASS] outlier flag, review status, and forecast use are consistent                        
+[PASS] owner review decisions are applied to the cleaned data                              
+[PASS] every exception has an approved rule and a reason                                   
+[PASS] sales_history.csv: raw file unchanged since cleaning (SHA-256)                      
+[PASS] sales_history.csv: every raw row accounted for exactly once                         
+[PASS] sales_history.csv: manifest counts match the files                                  
+[PASS] sales_history.csv: cleaned values match raw values (only blank stockout -> Unknown) 
+[PASS] sales_week_01.csv: raw file unchanged since cleaning (SHA-256)                      
+[PASS] sales_week_01.csv: every raw row accounted for exactly once                         
+[PASS] sales_week_01.csv: manifest counts match the files                                  
+[PASS] sales_week_01.csv: cleaned values match raw values (only blank stockout -> Unknown) 
+[PASS] sales_week_02.csv: raw file unchanged since cleaning (SHA-256)                      
+[PASS] sales_week_02.csv: every raw row accounted for exactly once                         
+[PASS] sales_week_02.csv: manifest counts match the files                                  
+[PASS] sales_week_02.csv: cleaned values match raw values (only blank stockout -> Unknown) 
+[PASS] sales_week_03.csv: raw file unchanged since cleaning (SHA-256)                      
+[PASS] sales_week_03.csv: every raw row accounted for exactly once                         
+[PASS] sales_week_03.csv: manifest counts match the files                                  
+[PASS] sales_week_03.csv: cleaned values match raw values (only blank stockout -> Unknown) 
+
+28 of 28 checks passed.

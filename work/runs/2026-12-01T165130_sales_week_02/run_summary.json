@@ -1,0 +1,225 @@
+{
+  "run_id": "2026-12-01T165130_sales_week_02",
+  "status": "SUCCESS",
+  "stop_reason": null,
+  "sales_file": "data/raw/sales_week_02.csv",
+  "inventory_file": "data/raw/inventory_week_02.csv",
+  "started": "2026-12-01T16:51:30",
+  "finished": "2026-12-01T16:52:00",
+  "steps": [
+    {
+      "number": 1,
+      "name": "Validate input and find inventory snapshot",
+      "status": "PASS",
+      "exit_code": null
+    },
+    {
+      "number": "1b",
+      "name": "Preflight: existing cleaned history is valid",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": "1c",
+      "name": "Preflight: existing database matches its files",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": 2,
+      "name": "Profile new raw data",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": 3,
+      "name": "Clean new sales records (rules C1-C10)",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": "3b",
+      "name": "Validate cleaned data",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": 4,
+      "name": "Merge into cleaned history without double-counting",
+      "status": "PASS",
+      "exit_code": null
+    },
+    {
+      "number": "4b",
+      "name": "Apply owner review decisions",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": 5,
+      "name": "Seven-day demand forecast",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": 6,
+      "name": "Purchasing recommendations, expiration risks, shortages, costs",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": "7a",
+      "name": "Independent check: forecast",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": "7b",
+      "name": "Independent check: orders",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": "8a",
+      "name": "Update SQLite (only if all checks pass)",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": "8b",
+      "name": "Independent check: database",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "number": 9,
+      "name": "Dashboard shows the latest verified results",
+      "status": "PASS",
+      "exit_code": 0
+    }
+  ],
+  "warnings": [
+    "1 new records flagged as unusually large (C8). They are excluded from forecasting until the owner reviews them.",
+    "Owner review pending: 1 flagged outliers, 0 conflicting records (data/reviews/)."
+  ],
+  "previous": {
+    "run_id": "run-2026-12-07",
+    "history_end_date": "2026-12-07",
+    "loaded_at": "2026-12-01T14:42:07",
+    "recommended_bunches": 228,
+    "estimated_cost": 1129.0,
+    "forecast_demand": 336.41,
+    "waste_existing": 0.0,
+    "waste_new_order": 4.17,
+    "waste_total": 4.17,
+    "pre_delivery_shortage": 0.0,
+    "flowers_with_between_cycle_risk": 3,
+    "forecast_start": "2026-12-08",
+    "forecast_end": "2026-12-14",
+    "snapshot_date": "2026-12-07",
+    "cleaned_history_records": 941,
+    "per_flower": {
+      "Carnation": {
+        "order": 48,
+        "cost": 144.0,
+        "demand": 71.17,
+        "in_stock": 32.0,
+        "waste": 0.0,
+        "delivery": "2026-12-08"
+      },
+      "Daisy": {
+        "order": 40,
+        "cost": 140.0,
+        "demand": 57.0,
+        "in_stock": 18.0,
+        "waste": 0.0,
+        "delivery": "2026-12-08"
+      },
+      "Lily": {
+        "order": 20,
+        "cost": 155.0,
+        "demand": 35.75,
+        "in_stock": 19.0,
+        "waste": 0.0,
+        "delivery": "2026-12-10"
+      },
+      "Rose": {
+        "order": 80,
+        "cost": 520.0,
+        "demand": 106.66,
+        "in_stock": 34.0,
+        "waste": 0.0,
+        "delivery": "2026-12-09"
+      },
+      "Tulip": {
+        "order": 40,
+        "cost": 170.0,
+        "demand": 65.83,
+        "in_stock": 30.0,
+        "waste": 4.17,
+        "delivery": "2026-12-09"
+      }
+    }
+  },
+  "results": {
+    "run_id": "run-2026-12-14",
+    "history_end_date": "2026-12-14",
+    "loaded_at": "2026-12-01T16:51:38",
+    "recommended_bunches": 268,
+    "estimated_cost": 1313.0,
+    "forecast_demand": 348.91,
+    "waste_existing": 0.0,
+    "waste_new_order": 8.17,
+    "waste_total": 8.17,
+    "pre_delivery_shortage": 0.0,
+    "flowers_with_between_cycle_risk": 3,
+    "forecast_start": "2026-12-15",
+    "forecast_end": "2026-12-21",
+    "snapshot_date": "2026-12-14",
+    "cleaned_history_records": 973,
+    "per_flower": {
+      "Carnation": {
+        "order": 60,
+        "cost": 180.0,
+        "demand": 74.91,
+        "in_stock": 26.0,
+        "waste": 0.0,
+        "delivery": "2026-12-15"
+      },
+      "Daisy": {
+        "order": 48,
+        "cost": 168.0,
+        "demand": 61.16,
+        "in_stock": 16.0,
+        "waste": 0.0,
+        "delivery": "2026-12-15"
+      },
+      "Lily": {
+        "order": 30,
+        "cost": 232.5,
+        "demand": 40.25,
+        "in_stock": 13.0,
+        "waste": 0.0,
+        "delivery": "2026-12-17"
+      },
+      "Rose": {
+        "order": 80,
+        "cost": 520.0,
+        "demand": 106.76,
+        "in_stock": 33.0,
+        "waste": 0.0,
+        "delivery": "2026-12-16"
+      },
+      "Tulip": {
+        "order": 50,
+        "cost": 212.5,
+        "demand": 65.83,
+        "in_stock": 24.0,
+        "waste": 8.17,
+        "delivery": "2026-12-16"
+      }
+    }
+  },
+  "raw_files_unchanged": true,
+  "restore_actions": []
+}

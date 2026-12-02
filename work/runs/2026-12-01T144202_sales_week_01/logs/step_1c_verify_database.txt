@@ -1,0 +1,28 @@
+$ <python-install>\python.exe checks/verify_database.py
+(exit code 0)
+
+[PASS] workflow_runs has a verified run                                                      
+[PASS] sales_clean: primary key is (sale_date, flower_type)                                  
+[PASS] sales_clean: no duplicate keys                                                        
+[PASS] sales_clean: 906 rows match data/clean/sales_clean.csv (906 rows)                     
+[PASS] suppliers: primary key is (flower_type)                                               
+[PASS] suppliers: no duplicate keys                                                          
+[PASS] suppliers: 5 rows match data/raw/suppliers.csv (5 rows)                               
+[PASS] demand_forecasts: primary key is (history_end_date, forecast_date, flower_type)       
+[PASS] demand_forecasts: no duplicate keys                                                   
+[PASS] demand_forecasts: 35 rows match output/demand_forecast.csv (35 rows)                  
+[PASS] order_recommendations: primary key is (history_end_date, flower_type)                 
+[PASS] order_recommendations: no duplicate keys                                              
+[PASS] order_recommendations: 5 rows match output/order_recommendations.csv (5 rows)         
+[PASS] order_plan_daily: primary key is (history_end_date, flower_type, plan_date, scenario) 
+[PASS] order_plan_daily: no duplicate keys                                                   
+[PASS] order_plan_daily: 70 rows match output/order_plan_daily.csv (70 rows)                 
+[PASS] inventory_batches: primary key is (snapshot_date, batch_id)                           
+[PASS] inventory_batches: no duplicate keys                                                  
+[PASS] inventory_batches: 5 rows match data/raw/inventory.csv (5 rows)                       
+[PASS] workflow run row counts match the files                                               
+[PASS] source files unchanged since the database was loaded                                  
+[PASS] database file is ignored by git                                                       
+
+22 of 22 checks passed.
+

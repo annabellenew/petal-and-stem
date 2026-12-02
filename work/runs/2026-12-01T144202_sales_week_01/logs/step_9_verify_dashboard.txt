@@ -1,0 +1,26 @@
+$ <project>\.venv\Scripts\python.exe checks/verify_dashboard.py
+(exit code 0)
+
+[PASS] app reads SQLite, not the output CSV files                              
+[PASS] app runs without exceptions                                             
+[PASS] metric 'Recommended order' = 228 bunches                                
+[PASS] metric 'Estimated purchasing cost' = $1,129.00                          
+[PASS] metric 'Forecast weekly demand' = 336.41 bunches                        
+[PASS] metric 'Total expected waste' = 4.17 bunches                            
+[PASS] purchase table lists all five flowers in order                          
+[PASS] purchase table values match the database                                
+[PASS] expiration table matches existing / new order / total waste             
+[PASS] between-delivery alerts shown for 3 flowers                             
+[PASS] pre-delivery shortage alerts match the database                         
+[PASS] new-order waste explained where it exists                               
+[PASS] synthetic-data label and forecast limitations are shown                 
+[PASS] snapshot date and planning period are shown                             
+[PASS] filter: Tulip-only metrics match the database                           
+[PASS] filter: tables show only Tulip                                          
+[PASS] freshness: newer verified run (2026-12-14) is shown, failed run ignored 
+
+17 of 17 checks passed.
+
+2026-12-01 14:42:13.539 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 14:42:37.609 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 14:42:38.360 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.

@@ -1,0 +1,32 @@
+[PASS] S2.1: 5 C1 exceptions in the real data; none of their flower-days is in the cleaned history (not filled in)
+[PASS] S2.2: 4 C7 exceptions keep their negative values (-4, -13, -11, -23); none was added with the sign flipped
+[PASS] S2.3: temporary 35-row week with 1 missing and 1 negative quantity: both excluded, both count toward the stop limit, 33 added (2/35 = 5.7%, run continues)
+[PASS] S2.4: no forecast in the 4 archived runs uses a C1/C7 flower-day (9 excluded flower-days checked)
+[PASS] S3.1: 4 exact copies removed as resolved (counts_toward_stop = No)
+[PASS] S3.2: 6 conflicting rows in 3 flower-days, all excluded and counted; no accepted record for 2026-07-31 Rose, 2026-09-26 Lily, 2026-12-15 Daisy
+[PASS] S3.3: real: week 03 line 2 resend skipped; temporary: identical resend skipped, conflicting one excluded pending review; 1008 cleaned records, all flower-days unique
+[PASS] S3.4: temporary valid 10 + invalid row on one flower-day: neither accepted (C4 + C10)
+[PASS] S3.5: temporary Rose 10, 11, 11 on one day: the second 11 removed as resolved (C3, not counted); 10 and 11 excluded (C4); 2 of 37 rows count toward the limit
+[PASS] S3.6: 10 review decisions (R001-R010); every pending-review exception has one; 0 flagged outliers pending
+[PASS] S4.1: 6 late records in the cleaned history, each flagged with days_late; 2026-12-08 Tulip accepted from week 03, 7 days late
+[PASS] S4.1: temporary record recorded 3 days late: accepted and flagged (days_late 3)
+[PASS] S4.2: week 03 run: 2 records dated before the reporting period, no chronological-order stop
+[PASS] S4.3: temporary late copies of 2026-12-08 Tulip: identical one skipped, conflicting one excluded pending review; the existing record is kept
+[PASS] S4.4: week 02 archived forecast still shows 2026-12-08 Tulip as missing, so it was not recalculated after the late record arrived
+[PASS] S5.1: 20 recommendations in 4 runs: whole packs, smallest multiple covering the need, pack excess = bunches - need
+[PASS] S5.2: 20 costs = bunches x supplier cost; run totals $1,036.00 / $1,129.00 / $1,313.00 / $1,467.25
+[PASS] S5.3: 20 delivery and last-usable dates match lead time and shelf life
+[PASS] S5.4: 20 waste splits: total = existing + new order
+[PASS] S5.6: baseline Rose: need 66.91, 70 bunches, $455.00; owner sign-off recorded for all three
+[PASS] S6.1 out of order: sales_week_t05.csv: exit 2, state unchanged True, lock released True, restore point removed True. Reason: Out of chronological order: the cleaned history ends 2026-12-21, but sales_week_t05.csv starts 2026-12-29. Missing week: 2026-12-22 to 2026-12-28 (7 days). Covering file: no sales file in data/raw/ covers these dates. Process the missing week first (Decision 5
+[PASS] S6.1 overlap: sales_week_tov.csv: exit 2, state unchanged True, lock released True, restore point removed True. Reason: Out of chronological order: sales_week_tov.csv covers 2026-12-18 to 2026-12-24, but the cleaned history already runs through 2026-12-21. The next weekly file must start on 2026-12-22 (Decision 56). | 
+[PASS] S6.1 already processed: sales_week_03.csv: exit 2, state unchanged True, lock released True, restore point removed True. Reason: sales_week_03.csv was already processed on 2026-12-01T17:16:40. Processing it again would add no records (Decision 27). | 
+[PASS] S6.1 invalid reference data: sales_week_tinv.csv: exit 2, state unchanged True, lock released True, restore point removed True. Reason: Step 3 (Clean new sales records (rules C1-C10)) failed: No cleaned files were written. Waiting for owner instructions. | WORKFLOW STOPPED: reference data is invalid: inventory_week_tinv.csv line 2: expiration_date is earlier than received_date
+[PASS] S6.2 invalid reference data restored: stopped at step 3 after the restore point was saved; run log lists the restore actions
+[PASS] S2.6: sales_week_t10.csv: exit 2, state unchanged True, lock released True, restore point removed True. Reason: Step 3 (Clean new sales records (rules C1-C10)) failed: No cleaned files were written. Waiting for owner instructions. | WORKFLOW STOPPED: 5 of 35 input rows (14.3%) have unresolved errors requiring exclusion (limit 10%)
+[PASS] S2.6 nothing written by cleaning: clean_data.py exited with code 2; the workflow reported STOPPED and restored state
+[PASS] S2.5: temporary week with 3 missing of 35 (8.6%): under the limit, 32 rows added
+[PASS] scratch copy removed: <temp>\petal_eval_ejnt1ue_
+[PASS] real project unchanged: 111 files in data/, output/ and work/runs/ (including screenshots) unchanged
+
+30 of 30 checks passed.

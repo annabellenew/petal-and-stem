@@ -1,0 +1,8 @@
+$ <python-install>\python.exe scripts/forecast_demand.py
+(exit code 0)
+
+Sales data through 2026-12-21. Forecast written to <project>\output\demand_forecast.csv
+Report: <project>\work\forecasting\forecast_report.md
+Fallbacks used: 0 of 35
+Note: Forecasts may underestimate holiday demand and do not guarantee future sales. They are based on synthetic data and the last four weeks of valid sales only.
+

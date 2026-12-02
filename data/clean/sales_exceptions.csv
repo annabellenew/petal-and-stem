@@ -1,0 +1,21 @@
+source_file,source_line,date,flower_type,bunches_sold,stockout,recorded_date,rule,action,reason,counts_toward_stop
+sales_history.csv,87,2026-06-17,Daisy,6,No,2026-06-17,C3,Removed duplicate copy,identical to line 86 in the same file,No
+sales_history.csv,95,2026-06-19,Lily,,No,2026-06-19,C1,Excluded,bunches_sold is missing,Yes
+sales_history.csv,154,2026-07-01,Tulip,-4,No,2026-07-01,C7,Excluded,negative bunches_sold (-4),Yes
+sales_history.csv,274,2026-07-25,Tulip,-13,No,2026-07-25,C7,Excluded,negative bunches_sold (-13),Yes
+sales_history.csv,303,2026-07-31,Rose,19,No,2026-07-31,C4,Excluded pending owner review,"conflicting duplicate: lines 303, 304 share this date and flower with different values",Yes
+sales_history.csv,304,2026-07-31,Rose,16,No,2026-07-31,C4,Excluded pending owner review,"conflicting duplicate: lines 303, 304 share this date and flower with different values",Yes
+sales_history.csv,340,2026-08-07,Rose,12,No,2026-08-07,C3,Removed duplicate copy,identical to line 339 in the same file,No
+sales_history.csv,592,2026-09-26,Lily,10,No,2026-09-26,C4,Excluded pending owner review,"conflicting duplicate: lines 592, 593 share this date and flower with different values",Yes
+sales_history.csv,593,2026-09-26,Lily,6,No,2026-09-26,C4,Excluded pending owner review,"conflicting duplicate: lines 592, 593 share this date and flower with different values",Yes
+sales_history.csv,598,2026-09-27,Tulip,8,No,2026-09-27,C3,Removed duplicate copy,identical to line 597 in the same file,No
+sales_history.csv,619,2026-10-01,Lily,,No,2026-10-01,C1,Excluded,bunches_sold is missing,Yes
+sales_history.csv,735,2026-10-24,Carnation,,No,2026-10-24,C1,Excluded,bunches_sold is missing,Yes
+sales_history.csv,888,2026-11-24,Tulip,-11,No,2026-11-24,C7,Excluded,negative bunches_sold (-11),Yes
+sales_history.csv,904,2026-11-27,Lily,,No,2026-11-27,C1,Excluded,bunches_sold is missing,Yes
+sales_week_02.csv,16,2026-12-11,Rose,-23,No,2026-12-11,C7,Excluded,negative bunches_sold (-23),Yes
+sales_week_02.csv,19,2026-12-11,Lily,7,No,2026-12-11,C3,Removed duplicate copy,identical to line 18 in the same file,No
+sales_week_02.csv,34,2026-12-14,Lily,,No,2026-12-14,C1,Excluded,bunches_sold is missing,Yes
+sales_week_03.csv,2,2026-12-08,Rose,12,No,2026-12-08,C5,Skipped (already in cleaned history),identical to cleaned record from sales_week_02.csv line 2,No
+sales_week_03.csv,8,2026-12-15,Daisy,8,No,2026-12-15,C4,Excluded pending owner review,"conflicting duplicate: lines 8, 9 share this date and flower with different values",Yes
+sales_week_03.csv,9,2026-12-15,Daisy,4,No,2026-12-15,C4,Excluded pending owner review,"conflicting duplicate: lines 8, 9 share this date and flower with different values",Yes

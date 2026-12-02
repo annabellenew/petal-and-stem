@@ -1,0 +1,9 @@
+$ <python-install>\python.exe checks/profile_data.py data/raw/sales_week_02.csv data/raw/inventory_week_02.csv data/raw/suppliers.csv --output work/runs/2026-12-01T165130_sales_week_02/profile.md
+(exit code 0)
+
+Profiled 3 files. Report: work\runs\2026-12-01T165130_sales_week_02\profile.md
+  sales_week_02.csv      rows=35   missing=1 invalid=0 exact_dup=1 conflict_dup=0 negative=1 late=1 missing_days=1 before_period=0
+  above outlier fence: 1; cross-file duplicate keys: 0
+  inventory_week_02.csv  rows=5    missing=0 invalid=0
+  suppliers.csv          rows=5    missing=0 invalid=0
+

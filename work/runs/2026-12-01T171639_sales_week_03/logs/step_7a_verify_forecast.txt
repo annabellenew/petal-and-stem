@@ -1,0 +1,5 @@
+$ <python-install>\python.exe checks/verify_forecast.py
+(exit code 0)
+
+Forecast rows checked: 35; mismatches: 0; covers 5 flowers x 7 days after 2026-12-21: yes
+

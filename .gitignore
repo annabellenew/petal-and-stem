@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Database credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Workflow run temporary files
+work/runs/.refresh.lock
+work/runs/*/restore_point/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc

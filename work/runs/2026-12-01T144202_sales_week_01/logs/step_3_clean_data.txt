@@ -1,0 +1,21 @@
+$ <python-install>\python.exe scripts/clean_data.py data/raw/sales_week_01.csv --inventory data/raw/inventory_week_01.csv --suppliers data/raw/suppliers.csv --report-dir work/runs/2026-12-01T144202_sales_week_01
+(exit code 0)
+
+Cleaned sales_week_01.csv: 35 input rows
+  added to cleaned history:     35
+  removed/skipped (resolved):   0
+  excluded (unresolved):        0 (0.0%; stop above 10%)
+  flagged for owner review:     0
+  stockout Unknown:             0
+  late-arriving accepted:       0
+  gaps in cleaned history:      9
+  cleaned history: 906 -> 941 records
+  [PASS] date + flower_type is unique in the cleaned history
+  [PASS] every input row is either added or recorded as an exception
+  [PASS] all cleaned quantities are non-negative integers
+  [PASS] all cleaned flower types are approved
+  [PASS] stockout is Yes, No, or Unknown
+  [PASS] recorded_date is never earlier than date
+  [PASS] outlier flags, review status, and forecast use are consistent
+Report: work\runs\2026-12-01T144202_sales_week_01\sales_week_01_cleaning_report.md
+

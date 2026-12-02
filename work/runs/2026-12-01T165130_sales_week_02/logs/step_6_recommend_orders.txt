@@ -1,0 +1,15 @@
+$ <python-install>\python.exe scripts/recommend_orders.py --inventory data/raw/inventory_week_02.csv
+(exit code 0)
+
+Sales data through 2026-12-14; inventory inventory_week_02.csv
+Flower      Demand  Stock WasteOld WasteNew WasteTot PreShort    Need  Order     Cost GapDays
+Rose        106.76  33.00     0.00     0.00     0.00     0.00   73.76     80   520.00       1
+Tulip        65.83  24.00     0.00     8.17     8.17     0.00   41.83     50   212.50       1
+Lily         40.25  13.00     0.00     0.00     0.00     0.00   27.25     30   232.50       2
+Carnation    74.91  26.00     0.00     0.00     0.00     0.00   48.91     60   180.00       0
+Daisy        61.16  16.00     0.00     0.00     0.00     0.00   45.16     48   168.00       0
+Total estimated cost: $1313.00
+Outputs: <project>\output\order_recommendations.csv, <project>\output\order_plan_daily.csv
+Report: <project>\work\purchasing\order_report.md
+Note: Recommendations only; no orders are placed. Forecasts may underestimate holiday demand, holiday sales can distort forecasts, and future sales are not guaranteed. No safety stock is included. Orders cover only the seven-day planning period, so shortages are possible between weekly delivery cycles. Based on synthetic data.
+

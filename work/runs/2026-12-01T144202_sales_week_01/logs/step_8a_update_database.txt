@@ -1,0 +1,16 @@
+$ <python-install>\python.exe scripts/update_database.py
+(exit code 0)
+
+Database updated: <project>\data\petal_and_stem.db
+Run run-2026-12-07 (sales data through 2026-12-07, inventory inventory_week_01.csv)
+  pre-check  validate_clean_data: 20 of 20 checks passed.
+  pre-check  verify_forecast: Forecast rows checked: 35; mismatches: 0; covers 5 flowers x 7 days after 2026-12-07: yes
+  pre-check  verify_orders: 87 of 87 checks passed. Total estimated cost: $1129.00
+  sales_clean             941 rows
+  inventory_batches        13 rows
+  suppliers                 5 rows
+  demand_forecasts         70 rows
+  order_recommendations    10 rows
+  order_plan_daily        140 rows
+  workflow_runs             2 rows
+

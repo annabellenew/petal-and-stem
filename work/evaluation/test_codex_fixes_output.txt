@@ -1,0 +1,52 @@
+
+Run 2026-12-01T192421_sales_test_a: STOPPED
+Reason: Step 9 (Dashboard) failed: simulated failure after database load
+The previous verified cleaned history, outputs, and database were kept.
+Run log: work/runs/2026-12-01T192421_sales_test_a/run_log.md
+
+Run 2026-12-01T192422_sales_test_b: ERROR
+Reason: RuntimeError: Raw files changed during the run.
+The previous verified cleaned history, outputs, and database were kept.
+Run log: work/runs/2026-12-01T192422_sales_test_b/run_log.md
+
+Run 2026-12-01T192422_sales_test_c: ERROR
+Reason: OSError: simulated failure writing the run log
+The previous verified cleaned history, outputs, and database were kept.
+Run log: work/runs/2026-12-01T192422_sales_test_c/run_log.md
+
+Run 2026-12-01T192422_sales_test_d: STOPPED
+Reason: Step 9 (Dashboard) failed: simulated failure after database load RESTORE FAILED: the previous verified state could not be confirmed. The restore point is kept for manual recovery: work/runs/2026-12-01T192422_sales_test_d/restore_point
+WARNING: restoring the previous verified state FAILED. See the run log.
+Run log: work/runs/2026-12-01T192422_sales_test_d/run_log.md
+
+Run 2026-12-01T192422_sales_test_e: SUCCESS
+Dashboard figures (sales data through 2027-01-04, planning period 2027-01-05 to 2027-01-11):
+  Recommended order:     0 bunches
+  Estimated cost:        $0.00
+  Forecast weekly demand: 0 bunches
+  Total expected waste:  0 bunches (0 existing + 0 new order)
+Reload the dashboard page to see these results.
+Cloud MySQL update and publication were NOT performed (owner approval required).
+Run log: work/runs/2026-12-01T192422_sales_test_e/run_log.md
+[PASS] R1a valid row of a mixed-validity conflict is not admitted                                
+[PASS] R1a valid row is a C4 exception pending owner review                                      
+[PASS] R1a invalid row keeps its C10 reason and notes the conflict                               
+[PASS] R1b every row once: 1 added + 3 exceptions, each counted toward the stop                  
+[PASS] R1c a lone invalid row is unchanged (C10 only, no conflict note)                          
+[PASS] R1c an unrelated valid row is still admitted                                              
+[PASS] R1d no existing raw sales file has a mixed-validity conflict (cleaned history unaffected) 
+[PASS] R2a Codex fixture: shelf-life gap is 0.00 (demand already covered)                        
+[PASS] R2a Codex fixture: no SHELF-LIFE GAP flag and no remaining shortage                       
+[PASS] R2a Codex fixture: order still from the approved rule (1 pack of 10)                      
+[PASS] R2b real gap still reported: 5.00 with a SHELF-LIFE GAP flag                              
+[PASS] R2b gap equals the final plan's unmet demand after the shelf life                         
+[PASS] R3 scratch module points at the scratch copy                                              
+[PASS] R3a failure after database load: STOPPED, state restored, lock released                   
+[PASS] R3b raw files changed: ERROR, state restored, logged, lock released                       
+[PASS] R3c run log fails on success: ERROR, state restored, log still written                    
+[PASS] R3d restore fails: ERROR, RESTORE FAILED logged, restore point kept, lock released        
+[PASS] R3e success: state changed, restore point removed after the log, lock released            
+[PASS] scratch copy removed                                                                      
+[PASS] real project data and outputs unchanged                                                   
+
+20 of 20 checks passed.

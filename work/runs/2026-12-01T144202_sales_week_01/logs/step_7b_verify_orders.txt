@@ -1,0 +1,93 @@
+$ <python-install>\python.exe checks/verify_orders.py
+(exit code 0)
+
+[PASS] exactly one inventory snapshot matches the sales data date                        
+[PASS] all five flowers have a recommendation                                            
+[PASS] Rose: delivery date = snapshot + lead time                                        
+[PASS] Rose: 7-day demand                                                                
+[PASS] Rose: current inventory                                                           
+[PASS] Rose: pre-delivery shortage                                                       
+[PASS] Rose: need after delivery                                                         
+[PASS] Rose: recommended bunches                                                         
+[PASS] Rose: order is a whole number of packs                                            
+[PASS] Rose: order is the smallest pack multiple covering need                           
+[PASS] Rose: cost = bunches x cost per bunch                                             
+[PASS] Rose: expected waste of existing stock                                            
+[PASS] Rose: remaining shortage after order                                              
+[PASS] Rose: carryover                                                                   
+[PASS] Rose: expected waste from new order                                               
+[PASS] Rose: total expected waste = existing + new order                                 
+[PASS] Rose: stock balance (usable + order = sold + waste + carryover)                   
+[PASS] Rose: next cycle (order on last day, delivery after lead time, days between)      
+[PASS] Rose: daily plan totals match summary                                             
+[PASS] Tulip: delivery date = snapshot + lead time                                       
+[PASS] Tulip: 7-day demand                                                               
+[PASS] Tulip: current inventory                                                          
+[PASS] Tulip: pre-delivery shortage                                                      
+[PASS] Tulip: need after delivery                                                        
+[PASS] Tulip: recommended bunches                                                        
+[PASS] Tulip: order is a whole number of packs                                           
+[PASS] Tulip: order is the smallest pack multiple covering need                          
+[PASS] Tulip: cost = bunches x cost per bunch                                            
+[PASS] Tulip: expected waste of existing stock                                           
+[PASS] Tulip: remaining shortage after order                                             
+[PASS] Tulip: carryover                                                                  
+[PASS] Tulip: expected waste from new order                                              
+[PASS] Tulip: total expected waste = existing + new order                                
+[PASS] Tulip: stock balance (usable + order = sold + waste + carryover)                  
+[PASS] Tulip: next cycle (order on last day, delivery after lead time, days between)     
+[PASS] Tulip: daily plan totals match summary                                            
+[PASS] Lily: delivery date = snapshot + lead time                                        
+[PASS] Lily: 7-day demand                                                                
+[PASS] Lily: current inventory                                                           
+[PASS] Lily: pre-delivery shortage                                                       
+[PASS] Lily: need after delivery                                                         
+[PASS] Lily: recommended bunches                                                         
+[PASS] Lily: order is a whole number of packs                                            
+[PASS] Lily: order is the smallest pack multiple covering need                           
+[PASS] Lily: cost = bunches x cost per bunch                                             
+[PASS] Lily: expected waste of existing stock                                            
+[PASS] Lily: remaining shortage after order                                              
+[PASS] Lily: carryover                                                                   
+[PASS] Lily: expected waste from new order                                               
+[PASS] Lily: total expected waste = existing + new order                                 
+[PASS] Lily: stock balance (usable + order = sold + waste + carryover)                   
+[PASS] Lily: next cycle (order on last day, delivery after lead time, days between)      
+[PASS] Lily: daily plan totals match summary                                             
+[PASS] Carnation: delivery date = snapshot + lead time                                   
+[PASS] Carnation: 7-day demand                                                           
+[PASS] Carnation: current inventory                                                      
+[PASS] Carnation: pre-delivery shortage                                                  
+[PASS] Carnation: need after delivery                                                    
+[PASS] Carnation: recommended bunches                                                    
+[PASS] Carnation: order is a whole number of packs                                       
+[PASS] Carnation: order is the smallest pack multiple covering need                      
+[PASS] Carnation: cost = bunches x cost per bunch                                        
+[PASS] Carnation: expected waste of existing stock                                       
+[PASS] Carnation: remaining shortage after order                                         
+[PASS] Carnation: carryover                                                              
+[PASS] Carnation: expected waste from new order                                          
+[PASS] Carnation: total expected waste = existing + new order                            
+[PASS] Carnation: stock balance (usable + order = sold + waste + carryover)              
+[PASS] Carnation: next cycle (order on last day, delivery after lead time, days between) 
+[PASS] Carnation: daily plan totals match summary                                        
+[PASS] Daisy: delivery date = snapshot + lead time                                       
+[PASS] Daisy: 7-day demand                                                               
+[PASS] Daisy: current inventory                                                          
+[PASS] Daisy: pre-delivery shortage                                                      
+[PASS] Daisy: need after delivery                                                        
+[PASS] Daisy: recommended bunches                                                        
+[PASS] Daisy: order is a whole number of packs                                           
+[PASS] Daisy: order is the smallest pack multiple covering need                          
+[PASS] Daisy: cost = bunches x cost per bunch                                            
+[PASS] Daisy: expected waste of existing stock                                           
+[PASS] Daisy: remaining shortage after order                                             
+[PASS] Daisy: carryover                                                                  
+[PASS] Daisy: expected waste from new order                                              
+[PASS] Daisy: total expected waste = existing + new order                                
+[PASS] Daisy: stock balance (usable + order = sold + waste + carryover)                  
+[PASS] Daisy: next cycle (order on last day, delivery after lead time, days between)     
+[PASS] Daisy: daily plan totals match summary                                            
+
+87 of 87 checks passed. Total estimated cost: $1129.00
+

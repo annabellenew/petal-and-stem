@@ -1,0 +1,11 @@
+review_id,source_file,source_line,date,flower_type,rule,recorded_value,decision,use_for_forecast,decided_by,decision_date,reason
+R001,sales_history.csv,385,2026-08-16,Rose,C8,90,Retain; exclude from forecasting,No,Project owner,2026-11-30,Insufficient evidence to verify the unusually high quantity (Decision 37)
+R002,sales_history.csv,584,2026-09-24,Daisy,C8,88,Retain; exclude from forecasting,No,Project owner,2026-11-30,Insufficient evidence to verify the unusually high quantity (Decision 37)
+R003,sales_history.csv,779,2026-11-02,Lily,C8,54,Retain; exclude from forecasting,No,Project owner,2026-11-30,Insufficient evidence to verify the unusually high quantity (Decision 37)
+R004,sales_history.csv,303,2026-07-31,Rose,C4,19,Keep excluded,No,Project owner,2026-11-30,Conflicting duplicate; correct value cannot be independently verified (Decision 38)
+R005,sales_history.csv,304,2026-07-31,Rose,C4,16,Keep excluded,No,Project owner,2026-11-30,Conflicting duplicate; correct value cannot be independently verified (Decision 38)
+R006,sales_history.csv,592,2026-09-26,Lily,C4,10,Keep excluded,No,Project owner,2026-11-30,Conflicting duplicate; correct value cannot be independently verified (Decision 38)
+R007,sales_history.csv,593,2026-09-26,Lily,C4,6,Keep excluded,No,Project owner,2026-11-30,Conflicting duplicate; correct value cannot be independently verified (Decision 38)
+R008,sales_week_02.csv,30,2026-12-13,Carnation,C8,45,Retain; exclude from forecasting,No,Project owner,2026-12-01,Insufficient evidence to verify the unusually high quantity (Decision 57)
+R009,sales_week_03.csv,8,2026-12-15,Daisy,C4,8,Keep excluded,No,Project owner,2026-12-01,Conflicting duplicate; correct value cannot be independently verified (Decision 58)
+R010,sales_week_03.csv,9,2026-12-15,Daisy,C4,4,Keep excluded,No,Project owner,2026-12-01,Conflicting duplicate; correct value cannot be independently verified (Decision 58)

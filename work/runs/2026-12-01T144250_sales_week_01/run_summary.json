@@ -1,0 +1,73 @@
+{
+  "run_id": "2026-12-01T144250_sales_week_01",
+  "status": "STOPPED",
+  "stop_reason": "sales_week_01.csv was already processed on 2026-12-01T14:42:04. Processing it again would add no records (Decision 27).",
+  "sales_file": "data/raw/sales_week_01.csv",
+  "inventory_file": null,
+  "started": "2026-12-01T14:42:50",
+  "finished": "2026-12-01T14:42:50",
+  "steps": [],
+  "warnings": [],
+  "previous": {
+    "run_id": "run-2026-12-07",
+    "history_end_date": "2026-12-07",
+    "loaded_at": "2026-12-01T14:42:07",
+    "recommended_bunches": 228,
+    "estimated_cost": 1129.0,
+    "forecast_demand": 336.41,
+    "waste_existing": 0.0,
+    "waste_new_order": 4.17,
+    "waste_total": 4.17,
+    "pre_delivery_shortage": 0.0,
+    "flowers_with_between_cycle_risk": 3,
+    "forecast_start": "2026-12-08",
+    "forecast_end": "2026-12-14",
+    "snapshot_date": "2026-12-07",
+    "cleaned_history_records": 941,
+    "per_flower": {
+      "Carnation": {
+        "order": 48,
+        "cost": 144.0,
+        "demand": 71.17,
+        "in_stock": 32.0,
+        "waste": 0.0,
+        "delivery": "2026-12-08"
+      },
+      "Daisy": {
+        "order": 40,
+        "cost": 140.0,
+        "demand": 57.0,
+        "in_stock": 18.0,
+        "waste": 0.0,
+        "delivery": "2026-12-08"
+      },
+      "Lily": {
+        "order": 20,
+        "cost": 155.0,
+        "demand": 35.75,
+        "in_stock": 19.0,
+        "waste": 0.0,
+        "delivery": "2026-12-10"
+      },
+      "Rose": {
+        "order": 80,
+        "cost": 520.0,
+        "demand": 106.66,
+        "in_stock": 34.0,
+        "waste": 0.0,
+        "delivery": "2026-12-09"
+      },
+      "Tulip": {
+        "order": 40,
+        "cost": 170.0,
+        "demand": 65.83,
+        "in_stock": 30.0,
+        "waste": 4.17,
+        "delivery": "2026-12-09"
+      }
+    }
+  },
+  "results": {},
+  "raw_files_unchanged": true,
+  "restore_actions": []
+}
