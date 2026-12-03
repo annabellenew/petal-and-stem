@@ -7,13 +7,25 @@ purchasing calculation happens here.
 
     .venv\\Scripts\\streamlit run app.py
 
-Set PETAL_DB to use a different database file (used by tests).
+Data source (Decision 9: local SQLite first; optional cloud MySQL bonus):
+  - SQLite (default): used when Streamlit secrets are absent or DATA_SOURCE = "sqlite".
+  - MySQL: set DATA_SOURCE = "mysql" plus the MYSQL_* settings in Streamlit secrets
+    (.streamlit/secrets.toml locally, the Secrets box on Streamlit Community Cloud).
+    The same names are used in .env by the scripts. One cached, read-only-use
+    connection over TLS with the certificate and host name verified
+    (scripts/mysql_config.py). Only SELECT statements are run.
+
+Set PETAL_DB to use a different SQLite file (used by tests; forces SQLite), or
+PETAL_DATA_SOURCE to override DATA_SOURCE.
 """
 
 import html
 import os
 import sqlite3
+import sys
+import threading
 from datetime import date, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 
 import altair as alt
@@ -44,27 +56,119 @@ HOLIDAY_WINDOWS = [
 
 # ---------------------------------------------------------------- data
 
+def secret_settings() -> dict:
+    """Top-level Streamlit secrets as a plain dict ({} when there is no secrets file)."""
+    try:
+        return {key: st.secrets[key] for key in st.secrets.keys()}
+    except Exception:  # no secrets file: local SQLite use
+        return {}
+
+
+SECRETS = secret_settings()
+SOURCE = (os.environ.get("PETAL_DATA_SOURCE")
+          or ("sqlite" if "PETAL_DB" in os.environ else str(SECRETS.get("DATA_SOURCE") or "sqlite"))
+          ).strip().lower()
+
+
+def read_latest(query, mark: str):
+    """Latest verified run through query(sql, params) -> DataFrame; mark is the placeholder."""
+    run = query("SELECT * FROM workflow_runs WHERE status = 'verified' "
+                "ORDER BY history_end_date DESC, loaded_at DESC LIMIT 1", ())
+    if run.empty:
+        return None
+    end = run.loc[0, "history_end_date"]
+    orders = query(f"SELECT * FROM order_recommendations WHERE history_end_date = {mark}", (end,))
+    forecasts = query(f"SELECT * FROM demand_forecasts WHERE history_end_date = {mark}", (end,))
+    week_start = (date.fromisoformat(end) - timedelta(days=6)).isoformat()
+    sellouts = query("SELECT sale_date, flower_type FROM sales_clean "
+                     f"WHERE stockout = 'Yes' AND sale_date BETWEEN {mark} AND {mark}",
+                     (week_start, end))
+    return run, orders, forecasts, sellouts
+
+
 @st.cache_data(show_spinner=False)
 def load_results(db_path: str, db_modified: float):
     """Load the latest verified run. db_modified makes the cache refresh after each update."""
     conn = sqlite3.connect(f"file:{Path(db_path).as_posix()}?mode=ro", uri=True)
     try:
-        run = pd.read_sql_query(
-            "SELECT * FROM workflow_runs WHERE status = 'verified' "
-            "ORDER BY history_end_date DESC, loaded_at DESC LIMIT 1", conn)
-        if run.empty:
-            return None
-        end = run.loc[0, "history_end_date"]
-        orders = pd.read_sql_query(
-            "SELECT * FROM order_recommendations WHERE history_end_date = ?", conn, params=(end,))
-        forecasts = pd.read_sql_query(
-            "SELECT * FROM demand_forecasts WHERE history_end_date = ?", conn, params=(end,))
-        week_start = (date.fromisoformat(end) - timedelta(days=6)).isoformat()
-        sellouts = pd.read_sql_query(
-            "SELECT sale_date, flower_type FROM sales_clean "
-            "WHERE stockout = 'Yes' AND sale_date BETWEEN ? AND ?", conn, params=(week_start, end))
+        loaded = read_latest(lambda sql, params: pd.read_sql_query(sql, conn, params=params), "?")
     finally:
         conn.close()
+    return shape_results(loaded)
+
+
+# MySQL (optional cloud bonus). pymysql is imported only when DATA_SOURCE = "mysql".
+
+def _mysql_alive(resource) -> bool:
+    try:
+        with resource["lock"]:
+            resource["conn"].ping(reconnect=False)
+        return True
+    except Exception:
+        return False  # Streamlit then opens a fresh verified connection
+
+
+def _mysql_close(resource) -> None:
+    try:
+        resource["conn"].close()
+    except Exception:
+        pass
+
+
+@st.cache_resource(show_spinner=False, validate=_mysql_alive, on_release=_mysql_close)
+def mysql_connection():
+    """One shared connection for all sessions; the lock serialises its use."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from mysql_config import connect
+    # autocommit: each SELECT sees the latest committed results, not an old snapshot.
+    conn = connect(settings=SECRETS, autocommit=True)
+    return {"conn": conn, "lock": threading.Lock()}
+
+
+def _plain(value):
+    """MySQL types -> the same Python types SQLite returns (ISO date text, float)."""
+    if isinstance(value, Decimal):
+        return float(value)
+    if isinstance(value, (date, datetime)):
+        return value.isoformat()
+    return value
+
+
+def mysql_query(sql: str, params=()) -> pd.DataFrame:
+    resource = mysql_connection()
+    with resource["lock"]:
+        with resource["conn"].cursor() as cur:
+            cur.execute(sql, params)
+            columns = [d[0] for d in cur.description]
+            rows = cur.fetchall()
+    return pd.DataFrame([[_plain(v) for v in row] for row in rows], columns=columns)
+
+
+@st.cache_data(show_spinner=False)
+def load_results_mysql(version: tuple):
+    """Load the latest verified run; version changes whenever a run is loaded."""
+    return shape_results(read_latest(mysql_query, "%s"))
+
+
+def load_from_mysql():
+    """Return results from MySQL, or show a safe error (no credentials) and stop."""
+    try:
+        version = tuple(mysql_query("SELECT COUNT(*), MAX(loaded_at) FROM workflow_runs "
+                                    "WHERE status = 'verified'").iloc[0])
+        return load_results_mysql(version)
+    except SystemExit as problem:  # mysql_config.ConnectionProblem: message has no credentials
+        message = str(problem)
+    except Exception as error:  # MySQL messages can contain the user name: show the code only
+        code = error.args[0] if getattr(error, "args", None) else type(error).__name__
+        message = f"database error {code}"
+    st.error(f"The cloud database could not be reached, so no results are shown. ({message})")
+    st.stop()
+
+
+def shape_results(loaded):
+    if loaded is None:
+        return None
+    run, orders, forecasts, sellouts = loaded
     order_key = {f: i for i, f in enumerate(FLOWERS)}
     orders = orders.sort_values("flower_type", key=lambda s: s.map(order_key)).reset_index(drop=True)
     return {"run": run.iloc[0].to_dict(), "orders": orders, "forecasts": forecasts,
@@ -181,12 +285,19 @@ st.markdown(
 st.info("**Synthetic demonstration data.** All sales, inventory, and supplier figures are "
         "invented for a class project. They do not describe a real flower shop.", icon="ℹ️")
 
-if not DB.exists():
-    st.error("No results database found. Run the workflow and `python scripts/update_database.py` "
-             "first, then reload this page.")
+if SOURCE == "mysql":
+    data = load_from_mysql()
+    SOURCE_LABEL = "cloud MySQL database"
+elif SOURCE == "sqlite":
+    if not DB.exists():
+        st.error("No results database found. Run the workflow and `python scripts/update_database.py` "
+                 "first, then reload this page.")
+        st.stop()
+    data = load_results(str(DB), DB.stat().st_mtime)
+    SOURCE_LABEL = f"local database ({DB.name})"
+else:
+    st.error('DATA_SOURCE must be "sqlite" or "mysql".')
     st.stop()
-
-data = load_results(str(DB), DB.stat().st_mtime)
 if data is None:
     st.error("The database has no verified results yet. Run the workflow, then reload this page.")
     st.stop()
@@ -468,4 +579,4 @@ with st.expander("How the forecast works and other details"):
 """
     )
 st.caption(f"Results from verified workflow run {run['run_id']}, loaded "
-           f"{nice_datetime(run['loaded_at'])}. Source: local database ({DB.name}).")
+           f"{nice_datetime(run['loaded_at'])}. Source: {SOURCE_LABEL}.")

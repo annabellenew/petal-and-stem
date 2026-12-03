@@ -1,9 +1,10 @@
 # Final Handoff: Petal & Stem
 
 Written by Claude Code on 2026-12-01, before the submission commit, for
-a fresh session or another agent (for example Codex). Project facts
-are in README.md, AGENTS.md, CLAUDE.md, decisions.md (Decisions 1–65)
-and the files listed below.
+a fresh session or another agent (for example Codex). Updated on
+2026-12-03 after the cloud MySQL migration (Decision 67; not yet
+committed). Project facts are in README.md, AGENTS.md, CLAUDE.md,
+decisions.md (Decisions 1–67) and the files listed below.
 
 ## Current State
 
@@ -30,8 +31,25 @@ and the files listed below.
   rebuilds the database with `python scripts/update_database.py`.
 - **Dashboard server:** last running at http://localhost:8501, started
   by Claude Code. Stop it with Ctrl+C or by ending the process.
-- **No MySQL connection, deployment, publication or supplier order**
-  has been made.
+- **Cloud MySQL (optional bonus), 2026-12-03, owner-approved:**
+  - The verified SQLite data was copied to the assigned database:
+    7 tables, 1,480 rows, and all four runs.
+  - The connection uses TLS 1.3, with the certificate and host name
+    verified against ca-certificate.crt.
+  - checks/verify_mysql.py passes 22 of 22. The dashboard read from
+    MySQL shows the same four figures.
+  - Record: work/mysql-migration.md.
+- **app.py reads SQLite by default.** `DATA_SOURCE = "mysql"` in
+  Streamlit secrets switches it to MySQL.
+- **Uncommitted changes, awaiting owner approval:**
+  - modified: app.py, requirements.txt, .gitignore, README.md,
+    decisions.md, work/context-log.md, work/handoff.md;
+  - new: the five MySQL scripts and checks, ca-certificate.crt and
+    work/mysql-migration.md.
+
+  `.env` and `.streamlit/secrets.toml` are git-ignored and must never
+  be committed.
+- **No deployment, publication or supplier order** has been made.
 
 ## Completed Requirements
 
@@ -49,9 +67,10 @@ and the files listed below.
 | Small evaluation (at least five cases) | work/evaluation-report.md: 6 of 6 scenarios, 32 of 32 expected outcomes (Decision 62). checks/evaluate_scenarios.py prints 30 of 30 assertions, a different count |
 | Chrome DevTools MCP testing | work/mcp-testing/test-report.md, before and after/ screenshots |
 | Feedback from someone outside the project | work/user-testing.md (Decision 64) |
-| Agent errors documented | work/error-log.md (E1–E8) |
+| Agent errors documented | work/error-log.md (E1–E9) |
 | Context management recorded | work/context-log.md (Entries 1–20) |
 | Automated verification on every push | .github/workflows/verify.yml (Decision 65) |
+| Optional cloud bonus: MySQL | work/mysql-migration.md, scripts/migrate_to_mysql.py, checks/verify_mysql.py (Decision 67). Deployment to Streamlit Community Cloud is still pending |
 | No credentials, personal paths or local database committed | .gitignore, work/redactions.md |
 
 ## Verification Results (2026-12-01, after the final cleanup)
@@ -68,6 +87,18 @@ and the files listed below.
 | checks/evaluate_scenarios.py | 30 of 30 script assertions. This is not the evaluation score: work/evaluation-report.md scores 32 of 32 expected outcomes (6 of 6 scenarios), drawing on several sources. The script splits some outcomes into several assertions and adds clean-up checks |
 | Fresh git clone running the GitHub Actions steps (Windows, Git Bash) | All steps passed. Cleaned data, forecast, orders, database, dashboard, Codex-fix and evaluation results as above |
 | GitHub Actions on GitHub (Ubuntu, Python 3.15) | **Passed**: run 46802037536 on commit e3b8ebd. All 14 steps succeeded in 37 seconds, with no warnings: https://github.com/annabellenew/petal-and-stem/actions/runs/46802037536 |
+
+Cloud MySQL checks (2026-12-03, local only; CI does not connect to
+MySQL):
+
+| Check | Result |
+|---|---|
+| checks/check_mysql_connection.py | PASS: the assigned database, TLS 1.3, certificate and host name verified |
+| scripts/migrate_to_mysql.py (before COMMIT) | 22 of 22 |
+| checks/verify_mysql.py | 22 of 22: 7 tables, 1,480 rows, every record and all 4 runs identical |
+| Live dashboard comparison, MySQL vs SQLite | 6 of 6: 291 bunches, $1,467.25, 375.66, 0.59 |
+| checks/verify_dashboard.py after the dual-database change | 31 of 31 |
+| SQLite database | SHA-256 unchanged |
 
 checks/test_workflow_order.py (12 of 12 when it ran, Entry 11)
 assumes the state after week 01. It was not rerun and is not part of
@@ -122,7 +153,12 @@ These are documented, not planned work:
    changes have not been shown to that reviewer again.
 9. **Evaluation:** written and scored by the agent that built the
    system. The recovery tests after a database load use a stub.
-10. **Optional MySQL cloud bonus:** not attempted.
+10. **Optional MySQL cloud bonus:** migrated and verified, not yet
+    deployed.
+    - The MySQL copy is a one-time snapshot up to run-2026-12-21.
+      Weekly runs update SQLite only.
+    - Refreshing MySQL after a new run needs an approved step.
+      migrate_to_mysql.py refuses to run while the tables exist.
 11. **CI scope:** GitHub Actions passed on Ubuntu (run 46802037536)
     using checkout@v5 and setup-python@v6 (Node 24).
     - It verifies the committed state only.
@@ -139,8 +175,15 @@ These are documented, not planned work:
 1. Commit and push: done (submission/final, then main).
 2. GitHub Actions on GitHub: passed (run 46802037536).
 3. Codex final re-review: done (Decision 66).
-4. Remaining owner choices are optional: the pending Codex findings,
-   the MySQL cloud bonus, and testing on a real phone.
+4. MySQL migration: done and verified (Decision 67).
+5. Next, each with owner approval:
+   - commit and push the MySQL changes;
+   - deploy to Streamlit Community Cloud (README "Dashboard and
+     Deployment": secrets in the app settings, `DATA_SOURCE =
+     "mysql"`);
+   - check the live page.
+6. Remaining optional owner choices: the pending Codex findings and
+   testing on a real phone.
 
 ## Final Commit
 
@@ -168,6 +211,9 @@ These are documented, not planned work:
 1. Read README.md, AGENTS.md, CLAUDE.md, decisions.md and this file.
 2. Build the environment and database with the README Quick Start.
 3. Run the checks listed above to confirm the state.
-4. New weekly data needs a new sales_week_04.csv and
+4. For MySQL, put credentials in `.env` and `.streamlit/secrets.toml`
+   yourself; never paste them into a conversation. Then run
+   checks/check_mysql_connection.py and checks/verify_mysql.py.
+5. New weekly data needs a new sales_week_04.csv and
    inventory_week_04.csv (snapshot date 2026-12-28) in data/raw/, then
    `/refresh-orders data/raw/sales_week_04.csv`.

@@ -810,6 +810,44 @@ submission state does not depend on the conversation.
 ### Expected Benefit
 The final verification status is recorded with the code it verifies.
 
+## Entry 23 - December 3, 2026
+
+### Context Management Technique
+Recording the cloud MySQL migration in project files, so that a fresh
+session can resume deployment without the conversation. Credentials
+were kept out of the conversation entirely.
+
+### Action
+- The conversation was summarized automatically once more before this
+  work. It continued from the summary and the repository files.
+- With step-by-step owner approval (Decision 67):
+  - set up the `.env` and secrets templates;
+  - the owner changed the password in their own terminal;
+  - CA certificate verification was added;
+  - the 7 tables were migrated to the assigned database and verified;
+  - the dashboard gained a second data source.
+- The connection secrets were never opened or printed by Claude Code.
+  Outputs that would include the MySQL user were masked.
+- The full record is in work/mysql-migration.md. README.md,
+  decisions.md and work/handoff.md were updated.
+- Before publishing, the MySQL user and database names were made
+  settings. Public files say "the assigned database". A settings
+  precedence error found while doing this was corrected (error log
+  E9).
+
+### Evidence
+- checks/verify_mysql.py: 22 of 22.
+- Migration, before COMMIT: 22 of 22.
+- Live dashboard comparison: 6 of 6 (291 bunches, $1,467.25, 375.66,
+  0.59 from both databases).
+- checks/verify_dashboard.py: 31 of 31.
+- SQLite SHA-256 unchanged.
+- No commit, push or deployment.
+
+### Expected Benefit
+The deployment step can start from documented, verified state, with
+the credential rules written down rather than remembered.
+
 ## Future Context Management Techniques
 
 - Context usage measurement using /context.

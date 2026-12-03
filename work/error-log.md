@@ -218,3 +218,31 @@ corrections"). Entries are never deleted or rewritten.
 pre-correction source. The project's own data was not used for it.
 checks/test_workflow_order.py was not rerun, because its scenarios
 assume the week 01 state (see E8).
+
+## E9 - Environment variables overrode the MySQL settings in .env
+
+- Date: 2026-12-03
+- Agent: Claude Code (found by Claude Code before committing)
+- Where: scripts/mysql_config.py, load_settings()
+- Error: when the database name and user name were made configurable,
+  environment variables were given precedence over `.env`. Streamlit
+  copies the top-level values of `.streamlit/secrets.toml` into the
+  environment, and the local secrets template still held a placeholder
+  port. In a process that had run the dashboard, the scripts' settings
+  therefore used the placeholder port, and the connection timed out
+  (MySQL error 2003).
+- How it was found: the live dashboard comparison failed on its first
+  run after the change. Masked diagnostics showed that the direct
+  connection worked, the shared connect() timed out, and only
+  MYSQL_PORT differed from `.env`. No values were printed.
+- Impact: none on data. The failed attempts only tried to connect.
+  Nothing was written to MySQL or SQLite, and the dashboard's own
+  connection (which reads Streamlit secrets directly) was unaffected.
+- Correction:
+  - `.env` now wins. Environment variables only fill settings that
+    `.env` leaves blank, or supply them when there is no `.env`.
+  - The README example port is blank instead of a guessed default.
+  - Offline tests: `.env` wins over environment variables; without
+    `.env`, environment variables supply every setting.
+  - Live checks rerun in the failing sequence (settings loaded after a
+    dashboard run): 6 of 6, twice.

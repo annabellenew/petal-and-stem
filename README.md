@@ -23,9 +23,10 @@ Annabelle New
 2. Data: Synthetic flower shop records processed and analyzed
    using Python. Daily sales history covers 2026-06-01
    through 2026-11-30.
-3. Software: A Streamlit dashboard connected to SQLite, with
-   an optional connection to the instructor-provided cloud
-   MySQL database.
+3. Software: A Streamlit dashboard that reads the local SQLite
+   database by default, or the instructor-provided cloud MySQL
+   database (optional bonus; verified copy migrated 2026-12-03)
+   for cloud deployment.
 
 ## Project Scope
 
@@ -141,6 +142,11 @@ not in the repository):
 - app.py - Streamlit dashboard
 - requirements.txt - Pinned dashboard dependencies
 - .streamlit/config.toml - Dashboard theme and toolbar settings (no credentials)
+- ca-certificate.crt - Public CA certificate of the class MySQL server
+  (used to verify the server; contains no secret)
+- .env, .streamlit/secrets.toml - MySQL credentials (local only,
+  git-ignored, never committed)
+- work/mysql-migration.md - Cloud MySQL migration and verification record
 - .github/workflows/verify.yml - Automated verification on every push
 - .gitattributes - Keeps CSV files byte-identical across platforms
 - scripts/ - Data generation and processing scripts
@@ -171,10 +177,83 @@ not in the repository):
 The dashboard runs locally with Streamlit and SQLite. It is refreshed
 on every successful workflow run.
 
-The optional cloud bonus has not been implemented: no connection to
-the instructor-provided MySQL database and no hosting on Streamlit
-Community Cloud. Human approval is required before any cloud database
-update or publication.
+### Local SQLite and cloud MySQL
+
+- **SQLite (default):** data/petal_and_stem.db. It stays the local
+  database and the workflow's source of truth. /refresh-orders, the
+  checks and GitHub Actions use only SQLite.
+- **MySQL (optional cloud bonus, Decision 67):** the assigned
+  database on the class DigitalOcean server holds a
+  verified copy of all four runs, migrated on 2026-12-03 with owner
+  approval:
+  - 7 tables and 1,480 rows, every record identical to SQLite;
+  - checks/verify_mysql.py passes 22 of 22;
+  - the dashboard read from MySQL shows the same figures (291 bunches,
+    $1,467.25, 375.66 forecast, 0.59 waste).
+
+  Details: work/mysql-migration.md.
+- **Choosing the source:** app.py reads SQLite unless Streamlit secrets
+  set `DATA_SOURCE = "mysql"`.
+- **How the MySQL connection works:**
+  - it is cached, runs SELECT queries only, and connects only to
+    the assigned database (the `MYSQL_DATABASE` setting);
+  - it uses TLS 1.2 or newer, with the server certificate and host
+    name verified against ca-certificate.crt;
+  - following the instructor's tested setting, PyMySQL receives only
+    `ssl={"ca": ...}`. Do not add `ssl_verify_cert` or
+    `ssl_verify_identity`.
+- **Weekly runs update SQLite only.** Copying a newer run to MySQL is a
+  separate step that needs owner approval.
+
+### Credential protection
+
+- MySQL credentials, including the user name and the assigned
+  database name (nothing account-specific is hardcoded), go only in
+  two git-ignored files with the same setting names. For the scripts,
+  environment variables with these names fill any value `.env` leaves
+  blank. Use the port given by the instructor: `.env` (scripts) and `.streamlit/secrets.toml`
+  (dashboard). On Streamlit Community Cloud they go in the app's
+  Secrets settings:
+
+  ```toml
+  DATA_SOURCE = "mysql"
+  MYSQL_HOST = ""
+  MYSQL_PORT = ""
+  MYSQL_USER = ""
+  MYSQL_PASSWORD = ""
+  MYSQL_DATABASE = ""
+  ```
+
+- Never commit, paste into a conversation, print or log a password.
+  The scripts and dashboard show at most a MySQL error code, never the
+  user name or host.
+- ca-certificate.crt is a public CA certificate, not a secret. It is
+  committed so that the cloud app can verify the server.
+- Owner approval is required before any cloud database write,
+  deployment or publication (Decisions 8 and 21).
+
+### Checking the MySQL copy (read-only)
+
+```powershell
+.venv\Scripts\python checks\check_mysql_connection.py   # TLS status, SELECT USER(), DATABASE()
+.venv\Scripts\python checks\verify_mysql.py             # SQLite vs MySQL, 22 checks
+```
+
+### Deploying to Streamlit Community Cloud (not yet done)
+
+1. With owner approval, commit and push the project, including
+   ca-certificate.crt and requirements.txt, but never `.env`,
+   `.streamlit/secrets.toml` or the database files.
+2. In Streamlit Community Cloud, create an app from the GitHub
+   repository: branch `main`, main file `app.py`. Choose a Python
+   version that the platform supports and that installs
+   requirements.txt.
+3. In the app's advanced settings, paste the secrets above, with the
+   real values, into Secrets. The cloud app has no SQLite file, so it
+   must use `DATA_SOURCE = "mysql"`.
+4. Deploy. Then check that the page shows the latest data date
+   (sales through Mon 21 Dec 2026), the four figures above, the
+   footer "Source: cloud MySQL database", and no errors.
 
 ## Menu Options
 
@@ -409,7 +488,9 @@ The full list is in work/handoff.md. In brief:
 - Plans cover one week.
 - The holiday windows in app.py are 2026 only.
 - Five Codex findings remain open (decisions.md, Pending Decisions).
-- The MySQL cloud bonus was not attempted.
+- The cloud MySQL copy is a one-time migration (up to run-2026-12-21).
+  Weekly runs update SQLite only, and GitHub Actions does not check
+  MySQL. The cloud dashboard is not yet deployed.
 - Testing used one machine and an emulated phone.
 - GitHub Actions checks the committed state only. It does not run a
   new weekly file through /refresh-orders, and test_workflow_order.py

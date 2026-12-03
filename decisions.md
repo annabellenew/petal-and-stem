@@ -131,6 +131,7 @@ Keep database credentials in .env and
 .streamlit/secrets.toml.
 
 Exclude both files and local database files from GitHub.
+(Applied to the cloud MySQL connection in Decision 67.)
 
 Reason: Credentials must remain private, and the instructor
 requires secure handling of the class database login.
@@ -822,6 +823,63 @@ work/handoff.md instead.
 Reason: Hosted CI needs supported action runtimes, the evaluation
 counts were easy to confuse, and the submission needs the reviewed
 working tree committed.
+
+### Decision 67: Cloud MySQL Migration (Optional Bonus)
+
+The owner approved, step by step (2026-12-02 to 2026-12-03):
+
+1. **Credentials:**
+   - Kept in git-ignored `.env` (scripts) and `.streamlit/secrets.toml`
+     (dashboard), with the same names in both: `MYSQL_HOST`,
+     `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE`.
+   - The owner entered them and changed the starting password in their
+     own terminal.
+   - They are never printed, logged or committed (Decision 12).
+2. **Encrypted, verified connection:**
+   - Only to the assigned database, named in the `MYSQL_DATABASE`
+     setting. System schemas are refused, and the server must confirm
+     the same database after connecting.
+   - Uses the professor's DigitalOcean CA certificate,
+     ca-certificate.crt, in the project root next to app.py. It is
+     public and approved for the GitHub commit. Its SHA-256 fingerprint
+     was checked against the CA the server presents.
+   - PyMySQL receives only `ssl={"ca": ...}`, as the professor tested,
+     with no `ssl_verify_cert` or `ssl_verify_identity` arguments.
+     PyMySQL then requires the certificate and checks the host name
+     (TLS 1.2 or newer). Unencrypted sessions are refused.
+3. **Instructor loading rules:** no LOAD DATA LOCAL INFILE
+   (`local_infile=False`); a primary key on every table; explicit
+   CREATE TABLE with data types; parameterized INSERT statements; never
+   replace or overwrite existing tables.
+4. **Failure clean-up:** if a migration fails, roll back and drop only
+   the tables created by that same failed run, never a pre-existing
+   table.
+5. **Migration** of the verified SQLite data with
+   scripts/migrate_to_mysql.py, verified with checks/verify_mysql.py:
+   - 7 tables, 1,480 rows, and all four historical runs;
+   - every record identical; 22 of 22 checks before COMMIT and 22 of
+     22 afterwards;
+   - live dashboard from MySQL identical to SQLite (291 bunches,
+     $1,467.25, 375.66 forecast, 0.59 waste);
+   - SQLite unchanged.
+
+   Details: work/mysql-migration.md.
+6. **Dashboard supports both databases:** SQLite stays the default and
+   the local source of truth. `DATA_SOURCE = "mysql"` in Streamlit
+   secrets uses MySQL through one cached connection, with SELECT
+   queries only.
+7. **requirements.txt** adds `PyMySQL[rsa]==1.1.1`.
+8. **No account names in public files:** the MySQL user name and
+   database name are settings (environment variables or `.env` for
+   scripts, Streamlit secrets for the dashboard), not hardcoded.
+   Public documentation says "the assigned database".
+
+Not yet done, each needing owner approval: commit, push, and
+deployment to Streamlit Community Cloud. Future weekly runs update
+SQLite only; refreshing the cloud copy is a separate approved step.
+
+Reason: Completes the optional cloud bonus (Decisions 9 and 21) while
+keeping the verified local workflow unchanged and credentials private.
 
 ## Pending Decisions
 
