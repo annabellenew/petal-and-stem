@@ -22,6 +22,8 @@ names or IP addresses. The user name and database name are settings
 | Rows copied | 1,480 |
 | Verification | 22 of 22 checks inside the transaction, 22 of 22 by checks/verify_mysql.py, 6 of 6 in the live dashboard comparison |
 | SQLite after migration | Unchanged (SHA-256 identical before and after) |
+| Published | Commit 1ae7504 on `main`; GitHub Actions run 47224425549 passed |
+| Deployed | https://petal-and-stem.streamlit.app (Streamlit Community Cloud, 2026-12-03, Decision 68) |
 
 ## Secure Connection
 
@@ -206,6 +208,33 @@ Other checks:
   the configured database, or the connection is closed. System schemas
   are refused.
 
+## Deployment
+
+- **Publication:** the cloud bonus changes were committed to `main` as
+  1ae7504 with owner approval. GitHub Actions run 47224425549 passed:
+  all 17 steps, including installing PyMySQL, the
+  no-credentials-committed check, the database rebuild and all seven
+  check scripts. https://github.com/annabellenew/petal-and-stem/actions/runs/47224425549
+- **Deployment:** the owner deployed the app to Streamlit Community
+  Cloud on 2026-12-03: https://petal-and-stem.streamlit.app
+  - It tracks the `main` branch (confirmed by the owner) and reads
+    MySQL (`DATA_SOURCE = "mysql"`).
+  - Credentials: the deployed app's are stored in Streamlit Secrets,
+    entered by the owner. Local credentials remain in the git-ignored
+    `.env` file.
+  - The committed ca-certificate.crt verifies the server.
+- **Owner's check:** in a private (Incognito) window without signing
+  in:
+
+  | Figure | Public app | Verified SQLite |
+  |---|---|---|
+  | Recommended order | 291 bunches | 291 bunches |
+  | Estimated purchasing cost | $1,467.25 | $1,467.25 |
+  | Forecast weekly demand | 375.66 bunches | 375.66 bunches |
+  | Total expected waste | 0.59 bunches | 0.59 bunches |
+
+  Footer: "Source: cloud MySQL database".
+
 ## Limitations
 
 - **One-time copy:** MySQL reflects the verified state up to
@@ -216,4 +245,6 @@ Other checks:
   exist.
 - **No hosted check:** GitHub Actions does not connect to MySQL, so the
   cloud copy is checked only by checks/verify_mysql.py run locally.
-- **Not yet deployed:** see README.md "Dashboard and Deployment".
+- **Deployment check:** the owner checked the public app in a browser.
+  Claude Code could not check it with a script, because Streamlit
+  requires a browser sign-in handshake even for public apps.

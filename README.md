@@ -25,8 +25,8 @@ Annabelle New
    through 2026-11-30.
 3. Software: A Streamlit dashboard that reads the local SQLite
    database by default, or the instructor-provided cloud MySQL
-   database (optional bonus; verified copy migrated 2026-12-03)
-   for cloud deployment.
+   database (optional bonus; verified copy migrated 2026-12-03).
+   The cloud version is public at https://petal-and-stem.streamlit.app.
 
 ## Project Scope
 
@@ -87,6 +87,10 @@ byte-identical on every platform, which the SHA-256 checks require.
 First hosted run: on 2026-12-01 every step passed on an Ubuntu runner
 with Python 3.15 (run 46802037536, commit e3b8ebd, 37 seconds, no
 warnings): https://github.com/annabellenew/petal-and-stem/actions/runs/46802037536
+
+Latest hosted run: on 2026-12-03, after the cloud MySQL changes
+(commit 1ae7504), all 17 steps passed on Ubuntu with Python 3.15
+(run 47224425549, 38 seconds): https://github.com/annabellenew/petal-and-stem/actions/runs/47224425549
 
 ## Chrome DevTools MCP Testing
 
@@ -177,6 +181,10 @@ not in the repository):
 The dashboard runs locally with Streamlit and SQLite. It is refreshed
 on every successful workflow run.
 
+**Public cloud dashboard:** https://petal-and-stem.streamlit.app
+(Streamlit Community Cloud, tracking the `main` branch and reading the
+cloud MySQL copy; deployed 2026-12-03, Decision 68).
+
 ### Local SQLite and cloud MySQL
 
 - **SQLite (default):** data/petal_and_stem.db. It stays the local
@@ -239,7 +247,7 @@ on every successful workflow run.
 .venv\Scripts\python checks\verify_mysql.py             # SQLite vs MySQL, 22 checks
 ```
 
-### Deploying to Streamlit Community Cloud (not yet done)
+### Deploying to Streamlit Community Cloud (done 2026-12-03)
 
 1. With owner approval, commit and push the project, including
    ca-certificate.crt and requirements.txt, but never `.env`,
@@ -254,6 +262,23 @@ on every successful workflow run.
 4. Deploy. Then check that the page shows the latest data date
    (sales through Mon 21 Dec 2026), the four figures above, the
    footer "Source: cloud MySQL database", and no errors.
+
+The owner deployed the app at https://petal-and-stem.streamlit.app.
+They opened it in a private (Incognito) window without signing in and
+confirmed:
+
+- all four figures match the verified SQLite results (291 bunches,
+  $1,467.25, 375.66 bunches, 0.59 bunches);
+- the footer reads "Source: cloud MySQL database".
+
+Credentials:
+
+- **Deployed app:** stored in Streamlit Secrets, in the app's settings
+  on Streamlit Community Cloud.
+- **Local:** in the git-ignored `.env` file, used by the scripts and
+  checks. Also in `.streamlit/secrets.toml` (git-ignored) if the
+  dashboard is run locally against MySQL.
+- **Never:** in the repository or a conversation.
 
 ## Menu Options
 
@@ -490,7 +515,8 @@ The full list is in work/handoff.md. In brief:
 - Five Codex findings remain open (decisions.md, Pending Decisions).
 - The cloud MySQL copy is a one-time migration (up to run-2026-12-21).
   Weekly runs update SQLite only, and GitHub Actions does not check
-  MySQL. The cloud dashboard is not yet deployed.
+  MySQL. The public cloud dashboard therefore shows run-2026-12-21
+  until the cloud copy is updated with owner approval.
 - Testing used one machine and an emulated phone.
 - GitHub Actions checks the committed state only. It does not run a
   new weekly file through /refresh-orders, and test_workflow_order.py

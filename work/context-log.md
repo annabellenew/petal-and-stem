@@ -848,6 +848,38 @@ were kept out of the conversation entirely.
 The deployment step can start from documented, verified state, with
 the credential rules written down rather than remembered.
 
+## Entry 24 - December 3, 2026
+
+### Context Management Technique
+Recording the publication and deployment results in the repository, so
+the submission state does not depend on the conversation.
+
+### Action
+- With owner approval, the cloud bonus changes were committed to
+  `main` (1ae7504, author: the owner's GitHub noreply address) and
+  pushed.
+- Claude Code watched the GitHub Actions run through GitHub's public
+  API until it completed.
+- The owner deployed the dashboard to Streamlit Community Cloud,
+  tracking `main`, and checked it (Decision 68).
+- Credentials: the deployed app's are in Streamlit Secrets; local ones
+  remain in the git-ignored `.env` file.
+
+### Evidence
+- GitHub Actions run 47224425549 on 1ae7504: all 17 steps succeeded on
+  Ubuntu with Python 3.15, in 38 seconds. https://github.com/annabellenew/petal-and-stem/actions/runs/47224425549
+- Public dashboard: https://petal-and-stem.streamlit.app. The owner's check in a private window
+  without signing in: all four figures match SQLite (291 bunches,
+  $1,467.25, 375.66, 0.59). Footer: "Source: cloud MySQL database".
+- A scripted request from Claude Code could only reach Streamlit's
+  browser sign-in handshake (HTTP 303). Rendering the page needs a
+  browser, so the owner's check is the evidence.
+- No credentials were shown to or handled by Claude Code.
+
+### Expected Benefit
+The deployed state, and how it was verified, are recorded with the
+code.
+
 ## Future Context Management Techniques
 
 - Context usage measurement using /context.

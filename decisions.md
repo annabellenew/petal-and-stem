@@ -874,12 +874,43 @@ The owner approved, step by step (2026-12-02 to 2026-12-03):
    scripts, Streamlit secrets for the dashboard), not hardcoded.
    Public documentation says "the assigned database".
 
-Not yet done, each needing owner approval: commit, push, and
-deployment to Streamlit Community Cloud. Future weekly runs update
-SQLite only; refreshing the cloud copy is a separate approved step.
+Future weekly runs update SQLite only; refreshing the cloud copy is a
+separate approved step.
+
+Status: committed and pushed to `main` with owner approval (commit
+1ae7504). GitHub Actions run 47224425549 passed. Deployed (Decision
+68).
 
 Reason: Completes the optional cloud bonus (Decisions 9 and 21) while
 keeping the verified local workflow unchanged and credentials private.
+
+### Decision 68: Streamlit Community Cloud Deployment
+
+The owner deployed the dashboard to Streamlit Community Cloud on
+2026-12-03. The app tracks the `main` branch (confirmed by the owner),
+which holds commit 1ae7504 (GitHub Actions run 47224425549 passed).
+
+- **Public URL:** https://petal-and-stem.streamlit.app
+- **Data source:** the cloud MySQL copy (`DATA_SOURCE = "mysql"`).
+- **Credentials:** the deployed app's credentials are stored in
+  Streamlit Secrets (the app's settings on Streamlit Community Cloud).
+  Local credentials stay in the git-ignored `.env` file, and in the
+  git-ignored `.streamlit/secrets.toml` only when the dashboard is run
+  locally against MySQL. Neither is in the repository or a
+  conversation.
+- **Certificate:** the committed ca-certificate.crt verifies the
+  server.
+- **Owner's check:** opened in a private (Incognito) window without
+  signing in. All four figures match the verified SQLite results
+  (291 bunches, $1,467.25, 375.66 bunches, 0.59 bunches), and the
+  footer reads "Source: cloud MySQL database".
+
+The local SQLite dashboard and workflow are unchanged. The public app
+shows run-2026-12-21 until the cloud copy is updated with owner
+approval.
+
+Reason: Completes the optional cloud bonus with a publicly reachable
+dashboard (Decisions 9, 21 and 67).
 
 ## Pending Decisions
 

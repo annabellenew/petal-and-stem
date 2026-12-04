@@ -2,9 +2,10 @@
 
 Written by Claude Code on 2026-12-01, before the submission commit, for
 a fresh session or another agent (for example Codex). Updated on
-2026-12-03 after the cloud MySQL migration (Decision 67; not yet
-committed). Project facts are in README.md, AGENTS.md, CLAUDE.md,
-decisions.md (Decisions 1–67) and the files listed below.
+2026-12-03 after the cloud MySQL migration and Streamlit Community
+Cloud deployment (Decisions 67 and 68). Project facts are in README.md,
+AGENTS.md, CLAUDE.md, decisions.md (Decisions 1–68) and the files
+listed below.
 
 ## Current State
 
@@ -41,15 +42,20 @@ decisions.md (Decisions 1–67) and the files listed below.
   - Record: work/mysql-migration.md.
 - **app.py reads SQLite by default.** `DATA_SOURCE = "mysql"` in
   Streamlit secrets switches it to MySQL.
-- **Uncommitted changes, awaiting owner approval:**
-  - modified: app.py, requirements.txt, .gitignore, README.md,
-    decisions.md, work/context-log.md, work/handoff.md;
-  - new: the five MySQL scripts and checks, ca-certificate.crt and
-    work/mysql-migration.md.
-
-  `.env` and `.streamlit/secrets.toml` are git-ignored and must never
-  be committed.
-- **No deployment, publication or supplier order** has been made.
+- **Committed and pushed** with owner approval: commit 1ae7504 on
+  `main`. GitHub Actions run 47224425549 passed. `.env` and
+  `.streamlit/secrets.toml` are git-ignored and must never be
+  committed.
+- **Deployed** by the owner to Streamlit Community Cloud on 2026-12-03
+  (Decision 68): https://petal-and-stem.streamlit.app
+  - It tracks the `main` branch (confirmed by the owner) and reads the
+    cloud MySQL copy.
+  - Credentials: the deployed app's are in Streamlit Secrets; local
+    ones stay in the git-ignored `.env` file.
+  - The owner checked it in a private window without signing in: the
+    four figures match SQLite, and the footer reads "Source: cloud
+    MySQL database".
+- **No supplier order** has been made.
 
 ## Completed Requirements
 
@@ -70,7 +76,7 @@ decisions.md (Decisions 1–67) and the files listed below.
 | Agent errors documented | work/error-log.md (E1–E9) |
 | Context management recorded | work/context-log.md (Entries 1–20) |
 | Automated verification on every push | .github/workflows/verify.yml (Decision 65) |
-| Optional cloud bonus: MySQL | work/mysql-migration.md, scripts/migrate_to_mysql.py, checks/verify_mysql.py (Decision 67). Deployment to Streamlit Community Cloud is still pending |
+| Optional cloud bonus: MySQL and deployment | work/mysql-migration.md, scripts/migrate_to_mysql.py, checks/verify_mysql.py (Decision 67). Public dashboard https://petal-and-stem.streamlit.app (Decision 68) |
 | No credentials, personal paths or local database committed | .gitignore, work/redactions.md |
 
 ## Verification Results (2026-12-01, after the final cleanup)
@@ -87,6 +93,7 @@ decisions.md (Decisions 1–67) and the files listed below.
 | checks/evaluate_scenarios.py | 30 of 30 script assertions. This is not the evaluation score: work/evaluation-report.md scores 32 of 32 expected outcomes (6 of 6 scenarios), drawing on several sources. The script splits some outcomes into several assertions and adds clean-up checks |
 | Fresh git clone running the GitHub Actions steps (Windows, Git Bash) | All steps passed. Cleaned data, forecast, orders, database, dashboard, Codex-fix and evaluation results as above |
 | GitHub Actions on GitHub (Ubuntu, Python 3.15) | **Passed**: run 46802037536 on commit e3b8ebd. All 14 steps succeeded in 37 seconds, with no warnings: https://github.com/annabellenew/petal-and-stem/actions/runs/46802037536 |
+| GitHub Actions after the cloud MySQL changes | **Passed**: run 47224425549 on commit 1ae7504 (2026-12-03). All 17 steps succeeded in 38 seconds: https://github.com/annabellenew/petal-and-stem/actions/runs/47224425549 |
 
 Cloud MySQL checks (2026-12-03, local only; CI does not connect to
 MySQL):
@@ -153,13 +160,14 @@ These are documented, not planned work:
    changes have not been shown to that reviewer again.
 9. **Evaluation:** written and scored by the agent that built the
    system. The recovery tests after a database load use a stub.
-10. **Optional MySQL cloud bonus:** migrated and verified, not yet
-    deployed.
+10. **Optional MySQL cloud bonus:** migrated, verified and deployed
+    (Decision 68).
     - The MySQL copy is a one-time snapshot up to run-2026-12-21.
       Weekly runs update SQLite only.
     - Refreshing MySQL after a new run needs an approved step.
       migrate_to_mysql.py refuses to run while the tables exist.
-11. **CI scope:** GitHub Actions passed on Ubuntu (run 46802037536)
+11. **CI scope:** GitHub Actions passed on Ubuntu (runs 46802037536
+    and 47224425549)
     using checkout@v5 and setup-python@v6 (Node 24).
     - It verifies the committed state only.
     - It does not process a new weekly file through /refresh-orders,
@@ -173,15 +181,13 @@ These are documented, not planned work:
 ## Next Steps (each needs owner approval)
 
 1. Commit and push: done (submission/final, then main).
-2. GitHub Actions on GitHub: passed (run 46802037536).
+2. GitHub Actions on GitHub: passed (run 46802037536; after the
+   MySQL changes, run 47224425549).
 3. Codex final re-review: done (Decision 66).
 4. MySQL migration: done and verified (Decision 67).
-5. Next, each with owner approval:
-   - commit and push the MySQL changes;
-   - deploy to Streamlit Community Cloud (README "Dashboard and
-     Deployment": secrets in the app settings, `DATA_SOURCE =
-     "mysql"`);
-   - check the live page.
+5. Cloud MySQL changes committed and pushed (1ae7504; CI run
+   47224425549 passed). Dashboard deployed and checked by the owner:
+   https://petal-and-stem.streamlit.app (Decision 68).
 6. Remaining optional owner choices: the pending Codex findings and
    testing on a real phone.
 
